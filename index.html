@@ -45,7 +45,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 #top .sub2 span{display:inline-block;white-space:nowrap}
 #top .note{font-size:14px;margin:0}#top .note:empty{display:none}
 </style>
-<header><b>ห้องพักสมุยปลายแหลม</b><nav><a href="#walk">ห้องพัก</a><a href="#plan">ผังที่พัก</a><a href="#book">สอบถาม</a></nav></header>
+<header><b>ห้องพักสมุยปลายแหลม</b><nav><a href="#walk">ห้องพัก</a><a href="#plan">ผังที่พัก</a><a href="#ask">สอบถาม</a></nav></header>
 <canvas id="stage" aria-hidden="true"></canvas>
 <p id="load" role="status">กำลังโหลดฉาก</p>
 <main>
@@ -88,21 +88,17 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 </div></section>
 
 <style>
-#book{display:block;padding-block:0}
-#book .mid{position:sticky;top:0;margin-bottom:-110px;min-height:100vh;display:flex;align-items:center;padding:68px 0 16px}
+#book{min-height:100vh;padding:0}
 </style>
-<section id="book"><div class="mid"><div class="txt card">
-<h2>สอบถามราคารายเดือน</h2>
-<p>มีห้องพักรายเดือน 8 ห้อง ค่าเช่า เงินประกัน และห้องว่าง สอบถามกับที่พักได้โดยตรง</p>
-</div></div></section>
+<section id="book" aria-hidden="true"></section>
 </main>
 
 <style>
 footer{position:relative;z-index:2;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-top:1px solid rgba(255,255,255,.7);color:var(--ink);padding:40px var(--pad) 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.reset{background:#0b0b0c;gap:10px}.reset:hover{background:#2a2a2d}.nb{display:inline-block}footer b{font:600 30px/1.4 Kanit,sans-serif}footer p{margin:4px 0 0}
+.reset{background:#0b0b0c;gap:10px}.reset:hover{background:#2a2a2d}.nb{display:inline-block}footer h2{font:600 30px/1.4 Kanit,sans-serif;margin:0}footer .sm{font-size:14px}footer p{margin:4px 0 0}
 @media(prefers-reduced-transparency:reduce){footer{background:#fff}}
 </style>
-<footer><div><b>ห้องพักสมุยปลายแหลม</b><p>ห้องพักริมสระ</p><p>ภาพ 3D จำลอง รายละเอียดบางส่วนอาจต่างจากของจริง</p></div><a class="btn reset" href="#top" aria-label="Reset กลับไปด้านบน"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</a></footer>
+<footer id="ask"><div><h2>สอบถามราคารายเดือน</h2><p>มีห้องพักรายเดือน 8 ห้อง ค่าเช่า เงินประกัน และห้องว่าง สอบถามกับที่พักได้โดยตรง</p><p class="sm">ภาพ 3D จำลอง รายละเอียดบางส่วนอาจต่างจากของจริง</p></div><a class="btn reset" href="#top" aria-label="Reset กลับไปด้านบน"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="scene.js"></script>
