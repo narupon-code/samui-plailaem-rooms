@@ -98,9 +98,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 </main>
 
 <style>
-footer{position:relative;z-index:2;background:#10303f;color:#fff;padding:40px var(--pad) 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer{position:relative;z-index:2;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-top:1px solid rgba(255,255,255,.7);color:var(--ink);padding:40px var(--pad) 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .nb{display:inline-block}footer b{font:600 30px/1.4 Kanit,sans-serif}footer p{margin:4px 0 0}
-footer :focus-visible{outline-color:#fff}
+@media(prefers-reduced-transparency:reduce){footer{background:#fff}}
 </style>
 <footer><div><b>ห้องพักสมุยปลายแหลม</b><p>ห้องพักริมสระ</p><p>ภาพ 3D จำลอง รายละเอียดบางส่วนอาจต่างจากของจริง</p></div><a class="btn" href="#top">กลับไปที่ขอบสระ</a></footer>
 
