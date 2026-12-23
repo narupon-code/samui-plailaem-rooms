@@ -66,7 +66,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 </div></section>
 
 <style>
-#walk{display:block;height:1450vh;padding:0}
+#walk{display:block;height:1570vh;padding:0}
 #walk>div{position:sticky;top:0;height:100vh}
 #walk .card{position:absolute;left:var(--pad);bottom:32px;width:min(calc(100% - 2*var(--pad)),340px);padding:18px 24px;opacity:0;transition:opacity .35s}
 #walk .on{opacity:1}
@@ -76,7 +76,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 <section id="walk"><div>
 <div class="card"><h2>ห้องโถง</h2><ul><li>ซิงค์ล้างจานสแตนเลส</li><li>ไมโครเวฟ</li><li>ตู้เย็น</li><li>ชุดโต๊ะทานอาหารพร้อมเก้าอี้</li><li>ทีวี 52 นิ้ว</li><li>โซฟาหนังริมหน้าต่าง</li></ul></div>
 <div class="card"><h2>ห้องนอน</h2><ul><li>เตียงนอน 6 ฟุต</li><li>ฟูกและผ้าปูที่นอน</li><li>ชั้นแขวนเสื้อผ้า</li><li>กระจกแต่งหน้า</li><li>หน้าต่างวงกลมมองออกไปที่สระ</li></ul></div>
-<div class="card"><h2>ห้องน้ำ</h2><p>โซนอาบน้ำกั้นด้วยผนังกระเบื้อง อ่างล้างหน้าวางบนเคาน์เตอร์ดำ</p></div>
+<div class="card"><h2>ห้องน้ำ</h2><ul><li>อ่างล้างหน้าบนเคาน์เตอร์ดำ</li><li>กระจกบานใหญ่</li><li>สุขภัณฑ์ชักโครก</li><li>เครื่องทำน้ำอุ่น</li><li>โซนอาบน้ำกั้นด้วยผนังปูน</li></ul></div>
 </div></section>
 
 <section id="plan"><div class="txt card">
@@ -269,6 +269,39 @@ pot(3.57,.78,1.18,1.36,.12,.15,.6,[.50,.41,.31]);pot(3.58,.64,2.53,2.66,.075,.07
 {const z0=1.88,z1=2.48,y0=1.66,y1=2.56;box(3.7925,3.799,y0,y1,z0,z1,.0012,[.30,.40,.37],0);put(new T.PlaneGeometry(z1-z0-.005,y1-y0-.005),[.8,.8,.8],7,(p,n)=>n?[-1,0,0]:[3.792,(y0+y1)/2+p[1],(z0+z1)/2+p[0]]);
 box(3.6,3.799,1.555,1.59,z0-.02,z1+.02,.004,WD.map(t=>t*1.12),10)}
 }
+// ==== ห้องน้ำ ====
+{const PC=[.9,.9,.89];
+const loft=(lv,c,m,k=1,n=64,cap=1)=>{const p=[],ix=[];lv.forEach(([y,xc,zc,rx,rz,fl=0])=>{for(let i=0;i<=n;i++){const t=i/n*6.28319,q=u=>Math.sign(u)*Math.pow(Math.abs(u),k),r=1-fl*Math.pow(Math.abs(Math.cos(t*24)),3);p.push(xc+q(Math.cos(t))*rx*r,y,zc+q(Math.sin(t))*rz*r)}});for(let j=0;j<lv.length-1;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+n+1;ix.push(a,b,b+1,a,b+1,a+1)}
+const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(ix);G.computeVertexNormals();const nn=G.attributes.normal;for(let j=0;j<lv.length;j++){const a=j*(n+1),b=a+n,x=nn.getX(a)+nn.getX(b),y=nn.getY(a)+nn.getY(b),z=nn.getZ(a)+nn.getZ(b),l=Math.hypot(x,y,z)||1;for(const h of[a,b])nn.setXYZ(h,x/l,y/l,z/l)}put(G,c,m)};
+const egg=(x0,x1,w,y,d,b)=>{const s=new T.Shape(),L=x1-x0;for(let i=0;i<=72;i++){const t=i/72*6.28319,c=Math.cos(t),sn=Math.sin(t),X=x0+L*.46+(c>0?L*.54*Math.pow(c,.62):L*.46*c),Z=Math.sign(sn)*Math.pow(Math.abs(sn),c>0?.72:1)*w;i?s.lineTo(Z,X):s.moveTo(Z,X)}put(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4}),PC,13,(p,n)=>n?[p[1],p[2],p[0]]:[p[1],p[2]+y+b,p[0]+1.3])};
+// อ่างล้างหน้าลายร่อง
+{const x=5.29,z=2.16;loft([[1.503,x,z,.182,.222],[1.508,x,z,.19,.23,.03],...Array.from({length:15},(_,i)=>[1.52+i*.0089,x,z,.196+i*.0005,.238+i*.00064,.055]),[1.655,x,z,.204,.248,.03],[1.662,x,z,.205,.249]],PC,13,1,288);
+loft([[1.662,x,z,.205,.249],[1.685,x,z,.2065,.2505],[1.693,x,z,.204,.248],[1.697,x,z,.199,.243],[1.695,x,z,.194,.238],[1.686,x,z,.191,.235],[1.62,x,z,.184,.228],[1.56,x,z,.165,.206],[1.532,x,z,.13,.165],[1.522,x,z,.07,.09],[1.519,x,z,.022,.022]],PC,13,1,80);
+rod([x,1.518,z],[x,1.523,z],.023,.021,ST,2,24);rod([x,1.523,z],[x,1.5245,z],.012,.012,BK,0,16)}
+// ก๊อกน้ำตกติดผนัง
+{const z=2.16;box(5.588,5.6,1.885,1.955,z-.035,z+.035,.004,ST,2);box(5.5,5.59,1.905,1.937,z-.02,z+.02,.004,ST,2);const s=new T.Shape();s.moveTo(5.51,1.937);s.quadraticCurveTo(5.43,1.942,5.405,1.875);s.lineTo(5.416,1.871);s.quadraticCurveTo(5.44,1.925,5.51,1.921);s.lineTo(5.51,1.937);put(new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false,curveSegments:14}),ST,2,at(0,0,z-.025));box(5.535,5.575,1.941,1.985,z-.02,z+.02,.005,ST,2);box(5.49,5.545,1.972,1.984,z-.009,z+.009,.003,ST,2)}
+// กระจกบานใหญ่ ขอบบนโค้ง
+{const z0=1.7,z1=2.62,y0=2.0,y1=2.68,u=.12,s=k=>{const q=new T.Shape();q.moveTo(z0+k,y0+k);q.lineTo(z1-k,y0+k);q.lineTo(z1-k,y1-k*.6);q.quadraticCurveTo((z0+z1)/2,y1+2*u-k*1.4,z0+k,y1-k*.6);q.lineTo(z0+k,y0+k);return q},f=x=>(p,n)=>n?[-p[2],p[1],p[0]]:[x-p[2],p[1],p[0]];put(new T.ExtrudeGeometry(s(0),{depth:.005,bevelEnabled:false,curveSegments:40}),[.34,.42,.40],0,f(5.598));put(new T.ShapeGeometry(s(.002),40),[.8,.8,.8],12,f(5.5915))}
+// สุขภัณฑ์
+{const z=1.3;loft([[.6,5.225,z,.275,.112],[.615,5.225,z,.276,.114],[.7,5.23,z,.262,.106],[.78,5.225,z,.268,.112],[.86,5.19,z,.315,.143],[.93,5.165,z,.332,.17],[.975,5.165,z,.336,.181],[.992,5.165,z,.333,.179],[.998,5.165,z,.32,.168],[.998,5.165,z,.01,.01]],PC,13,.86,72);
+puff(5.3,5.575,.9,1.0,z-.165,z+.165,.03,[0,0,0],0,PC,13);puff(5.375,5.585,.995,1.352,z-.205,z+.205,.035,[.008,0,.006],0,PC,13);puff(5.36,5.59,1.352,1.392,z-.218,z+.218,.016,[0,.006,0],0,PC,13);
+egg(4.835,5.335,.184,1.001,.008,.006);egg(4.832,5.335,.186,1.0225,.006,.0075);for(const s of[-1,1])box(5.325,5.36,1.0,1.04,z+s*.075-.02,z+s*.075+.02,.008,PC,13);
+rod([5.475,1.394,z],[5.475,1.402,z],.026,.024,ST,2,28);box(5.451,5.499,1.4015,1.4028,z-.0012,z+.0012,.0004,BK,0);
+rod([5.6,.8,1.03],[5.57,.8,1.03],.016,.016,ST,2,16);rod([5.57,.785,1.03],[5.57,.835,1.03],.01,.01,ST,2,14);tube([[5.57,.835,1.03],[5.555,.9,1.05],[5.53,.955,1.1],[5.5,.99,1.15]],.0055,ST,2,20)}
+// ชั้นเข้ามุมสแตนเลส
+{const c=(r,y)=>{const o=[];for(let i=0;i<=12;i++){const a=i/12*1.5708;o.push([3.915+Math.cos(a)*r,y,.015+Math.sin(a)*r])}return o};for(const y of[1.62,2.05]){const s=new T.Shape();s.moveTo(0,0);s.lineTo(.2,0);s.absarc(0,0,.2,0,Math.PI/2);s.lineTo(0,0);put(new T.ExtrudeGeometry(s,{depth:.003,bevelEnabled:true,bevelThickness:.0015,bevelSize:.002,bevelSegments:2,curveSegments:20}),ST,2,(p,n)=>n?[p[0],p[2],p[1]]:[3.913+p[0],y+p[2],.013+p[1]]);tube(c(.2,y+.045),.004,ST,2,30);for(const a of[.02,.52,1.05,1.55])rod([3.915+Math.cos(a)*.2,y,.015+Math.sin(a)*.2],[3.915+Math.cos(a)*.2,y+.045,.015+Math.sin(a)*.2],.003,.003,ST,2,8)}
+for(const[x,z]of[[3.913,.2],[4.1,.013],[3.915,.015]])rod([x,1.58,z],[x,2.13,z],.0055,.0055,ST,2,12)}
+// ก๊อกล้างพื้น และราวแขวนผ้า
+{const z=.42;rod([3.9,1.2,z],[3.908,1.2,z],.026,.024,ST,2,22);rod([3.905,1.2,z],[4.0,1.2,z],.011,.011,ST,2,16);rod([3.975,1.185,z],[3.975,1.225,z],.017,.015,ST,2,18);tube([[3.985,1.2,z],[4.02,1.2,z],[4.04,1.19,z],[4.045,1.165,z]],.009,ST,2,16);rod([3.975,1.225,z],[3.975,1.238,z],.006,.006,ST,2,10);box(3.965,4.015,1.236,1.243,z-.007,z+.007,.002,ST,2);
+rod([3.955,2.0,1.3],[3.955,2.0,2.0],.0085,.0085,ST,2,16);for(const q of[1.32,1.98]){rod([3.9,2.0,q],[3.907,2.0,q],.022,.02,ST,2,20);rod([3.905,2.0,q],[3.955,2.0,q],.008,.008,ST,2,12)}}
+// เครื่องทำน้ำอุ่นหลังผนังกั้น พร้อมฝักบัว
+{const z=.36;puff(5.515,5.6,1.9,2.26,z-.12,z+.12,.03,[.012,.004,.002],0,PC,13);box(5.497,5.51,1.955,2.075,z-.075,z+.075,.005,[.05,.055,.06],4);rod([5.505,2.012,z+.03],[5.478,2.012,z+.03],.028,.025,[.8,.8,.79],13,30);box(5.474,5.48,2.012,2.036,z+.0285,z+.0315,.001,GY,0);for(const[k,c]of[[.03,[1.6,.35,.12]],[.01,[.25,1.3,.35]]])rod([5.499,2.012+k-.02,z-.042],[5.4945,2.012+k-.02,z-.042],.0045,.0045,c,0,12);box(5.4995,5.503,2.17,2.186,z-.05,z+.05,.001,[.45,.47,.49],0);
+for(const q of[-.06,.06]){rod([5.56,1.84,z+q],[5.56,1.9,z+q],.011,.011,ST,2,14);rod([5.56,1.845,z+q],[5.56,1.868,z+q],.015,.015,ST,2,6)}
+rod([5.56,1.84,z-.06],[5.56,1.72,z-.06],.0085,.0085,ST,2,12);rod([5.6,1.72,z-.06],[5.55,1.72,z-.06],.012,.012,ST,2,14);rod([5.56,1.7,z-.06],[5.56,1.75,z-.06],.016,.016,ST,2,16);box(5.525,5.55,1.713,1.727,z-.085,z-.035,.004,ST,2);
+const r=.66;rod([5.545,1.62,r],[5.545,2.42,r],.0095,.0095,ST,2,16);for(const y of[1.65,2.39]){rod([5.6,y,r],[5.545,y,r],.011,.011,ST,2,14);rod([5.6,y,r],[5.593,y,r],.021,.02,ST,2,20)}
+box(5.5,5.56,2.225,2.265,r-.017,r+.017,.006,ST,2);rod([5.515,2.13,r],[5.485,2.33,r],.0115,.0135,ST,2,16);rod([5.487,2.325,r],[5.47,2.352,r],.02,.045,ST,2,28);rod([5.4695,2.3525,r],[5.462,2.349,r],.045,.042,[.75,.75,.75],0,28);
+tube([[5.56,1.845,z+.06],[5.555,1.7,z+.075],[5.545,1.45,z+.11],[5.53,1.33,z+.17],[5.525,1.42,z+.24],[5.52,1.75,z+.295],[5.517,2.0,r],[5.515,2.13,r]],.0065,ST,2,80)}
+}
 }
 // ทีวี 52 นิ้ว: จอ 1.151 x 0.648 ม. (เส้นทแยง 1.321 ม.)
 {const cx=2.7,cy=2.24,w=1.151,h=.648,B=[.014,.014,.016];box(cx-w/2-.009,cx+w/2+.009,cy-h/2-.017,cy+h/2+.009,5.338,5.362,.004,B,3);box(cx-w/2,cx+w/2,cy-h/2,cy+h/2,5.3365,5.3385,.0008,[.008,.008,.01],4);box(cx-.42,cx+.42,cy-.27,cy+.2,5.36,5.4,.012,B,0);
@@ -288,15 +321,17 @@ const g=new T.BufferGeometry(),F=(a,n)=>new T.Float32BufferAttribute(a,n);g.setA
 const kitM=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:`attribute vec3 tint;attribute float mt;varying vec3 a,w,o,nn;varying float m;void main(){a=tint;m=mt;o=position;nn=normal;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
 fragmentShader:NOISE+`uniform vec3 eye;uniform sampler2D mir;uniform vec2 res;uniform float mk;varying vec3 a,w,o,nn;varying float m;
 vec3 room(vec3 r){vec3 c=mix(vec3(.42,.36,.29),vec3(.80,.79,.76),smoothstep(-.35,.25,r.y));c=mix(c,vec3(1.25),smoothstep(.75,.98,r.y)*.6);c+=vec3(1.5,1.6,1.7)*smoothstep(.80,.96,dot(r,normalize(vec3(-.95,.22,.05))));c=mix(c,vec3(.25,.42,.2),smoothstep(.86,.95,dot(r,normalize(vec3(.45,-.05,-.9)))));c*=.72+.28*smoothstep(-.2,.35,abs(r.x));return c;}
-void main(){if(mk<-.5&&o.x>3.785)discard;if(m>6.5&&m<7.5&&mk>.5){vec2 q=gl_FragCoord.xy/res;q.x=1.-q.x;gl_FragColor=vec4(texture2D(mir,q).rgb*vec3(.955,.975,.965),1.);return;}vec3 V=normalize(eye-w),N=normalize(nn);N*=sign(dot(N,V));vec3 R=reflect(-V,N);float fr=pow(clamp(1.-dot(V,N),0.,1.),4.);
-vec3 e=mix(vec3(.80,.80,.81),vec3(1.5,1.47,1.42),max(N.y,0.));e=mix(e,vec3(.42,.38,.33),max(-N.y,0.));e+=.30*max(dot(N,normalize(vec3(-.9,.25,0.))),0.)+vec3(.20,.24,.20)*max(dot(N,normalize(vec3(.5,.1,-.85))),0.);
-float ao=mix(.62,1.,smoothstep(.7,1.05,o.y));if(o.x>5.05&&o.y<1.5)ao*=.55;if(o.x>5.18&&o.x<5.47&&o.z>4.01&&o.z<4.39&&o.y<1.613&&o.y>1.455)ao*=mix(.45,1.,smoothstep(1.46,1.613,o.y));
+void main(){if(mk<-.5&&o.x>(mk<-1.5?5.584:3.785))discard;if((m>6.5&&m<7.5&&mk>.5&&mk<1.5)||(m>11.5&&m<12.5&&mk>1.5)){vec2 q=gl_FragCoord.xy/res;q.x=1.-q.x;gl_FragColor=vec4(texture2D(mir,q).rgb*vec3(.955,.975,.965),1.);return;}vec3 V=normalize(eye-w),N=normalize(nn);N*=sign(dot(N,V));vec3 R=reflect(-V,N);float fr=pow(clamp(1.-dot(V,N),0.,1.),4.);
+vec3 e=mix(vec3(.80,.80,.81),vec3(1.5,1.47,1.42),max(N.y,0.));e=mix(e,vec3(.42,.38,.33),max(-N.y,0.));float bt=step(3.85,o.x)*step(o.z,2.75);e=mix(e,e*.88+vec3(.10)*max(N.z,0.)+vec3(.08)*max(-N.x,0.),bt);e+=(1.-bt*.75)*.30*max(dot(N,normalize(vec3(-.9,.25,0.))),0.)+vec3(.20,.24,.20)*max(dot(N,normalize(vec3(.5,.1,-.85))),0.);
+float ao=mix(.62,1.,smoothstep(.7,1.05,o.y));if(o.x>5.05&&o.y<1.5&&o.z>3.5)ao*=.55;if(o.x>5.18&&o.x<5.47&&o.z>4.01&&o.z<4.39&&o.y<1.613&&o.y>1.455)ao*=mix(.45,1.,smoothstep(1.46,1.613,o.y));
 if(o.x<4.1&&o.x>3.&&o.y<1.14)ao*=.82;vec3 c=a;
 if(m<.5)c=c*e*ao+room(R)*(.03+.25*fr)*ao;
 else if(m<1.5){float g=ns(vec2(o.y*7.,(o.x+o.z)*130.))*.6+ns(vec2(o.y*22.,(o.x-o.z)*240.))*.4;c*=.86+.26*g;c=c*e*ao+room(R)*(.02+.15*fr);}
 else if(m<2.5){float b=(ns(vec2(o.z*16.,o.x*520.))-.5)*.10*smoothstep(3.5,1.,distance(eye,w));c=a*room(normalize(R+vec3(b,b*.4,b)))*ao;c=c*c*.62+.03;}
 else if(m<3.5){float b=(fb(o.xy*55.)-.5)*.06;vec3 r=normalize(R+vec3(b,b,b));c=c*e*ao+room(r)*(.035+.32*fr)*ao;c+=vec3(.022,.026,.03)*smoothstep(.12,.0,abs(o.x-4.6-.05*sin(o.y*5.)))*ao;}
 else if(m<4.5){float q=dot(room(R),vec3(.33));c=c*e*ao+vec3(1.,1.02,1.06)*q*(.02+.4*fr);}
+else if(m>12.5){vec3 g=room(R);g=mix(g,vec3(dot(g,vec3(.33))),.8);float bw=length((o.xz-vec2(5.29,2.16))/vec2(.2,.245));if(o.y>1.5&&o.y<1.692&&bw<.97)ao*=mix(.72,1.,smoothstep(1.51,1.69,o.y));if(o.x>4.8&&o.z<1.55&&o.z>1.05&&o.y<.99)ao*=mix(.7,1.,smoothstep(.98,.86,o.y));c=c*e*ao*.94+g*(.035+.5*fr)*ao;}
+else if(m>11.5){c=vec3(.52,.525,.52);vec2 f=abs(fract(o.zy/vec2(.4,.3)+.5)-.5)*vec2(.4,.3);c=mix(c,vec3(.7),smoothstep(.003,.001,min(f.x,f.y)));}
 else if(m>10.5){float wv=fb(o.xz*vec2(5.,3.)+o.y*3.);vec3 Q=normalize(N+vec3(ns(o.xz*vec2(9.,5.)+3.)-.5,0.,ns(o.xz*vec2(6.,9.))-.5)*.34);float st=sin(o.x*300.)*smoothstep(3.,1.2,distance(eye,w));e*=.86+.2*max(dot(Q,normalize(vec3(-.75,.6,.25))),0.)+.05*wv;c=c*e*ao*(1.+.012*st);if(o.y>1.17&&o.z<.62)c*=mix(.72,1.,smoothstep(.0,.14,abs(o.x-1.315)))*mix(.8,1.,smoothstep(1.17,1.3,o.y));c*=mix(.8,1.,smoothstep(1.0,1.12,o.y));c*=vec3(.93,.94,.96);}
 else if(m>9.5){vec2 q=abs(N.z)>.6||o.y>.94&&o.z<.07?vec2(o.x,o.y):vec2(o.z,abs(N.y)>.6?o.x:o.y);float g=ns(vec2(q.x*2.4,q.y*75.))*.6+ns(vec2(q.x*8.,q.y*170.))*.4;c*=.72+.5*g;c=c*e*ao+room(R)*(.02+.16*fr);if(o.y>.93&&o.z<.07&&o.y<1.3)c*=mix(.6,1.,smoothstep(1.15,1.45,o.y));}
 else if(m>8.5){float a1=atan(o.z-(o.y>2.?.64:.78),o.x-3.575);vec2 q=vec2(a1*14.,o.y*85.);float ch=mod(floor(q.x)+floor(q.y),2.);vec2 f=fract(q)-.5;c*=(.62+.5*(1.-dot(f,f)*2.))*(.86+.2*ch);c=c*e*ao;}
@@ -313,7 +348,7 @@ else{vec2 f=fract(o.zy*230.)-.5;c=mix(a*1.5,vec3(.012),smoothstep(.28,.2,length(
 gl_FragColor=vec4(1.-exp(-c*1.32),1.);
 #include <encodings_fragment>
 }`});
-const isK=i=>i>=93&&i<=119&&i!=105&&i!=106||i>=135&&i<=137||i>=75&&i<=85||i>=140&&i<=147||i>=163&&i<=171,gK=build(0,isK);
+const isK=i=>i>=93&&i<=119&&i!=105&&i!=106||i>=135&&i<=137||i>=75&&i<=85||i>=140&&i<=147||i>=163&&i<=171||i>=174&&i<=177||i>=179&&i<=188,gK=build(0,isK);
 const gU=build(0,i=>!isD(i)&&!isS(i)&&!isK(i)),gR=build(1),gE=build(2),gG=build(3),roofs={};
 const ground=new T.Mesh(gG,lit);scene.add(ground);const tower=new T.Mesh(build(4),lit);tower.castShadow=true;scene.add(tower);
 const M=(c,o={})=>new T.MeshStandardMaterial({color:col(c),roughness:.9,...o});
@@ -387,13 +422,13 @@ vec3 A=vec3(p.x,0.,p.y),L=vec3(0.);for(int s=0;s<2;s++){float X=s==0?-3.97:1.77;
 o+=L*lampK*.42;float F=.03+.97*pow(clamp(1.-dot(N,V),0.,1.),4.2);o=mix(o,r,clamp(F,0.,.92));o=1.-exp(-o*1.25);gl_FragColor=vec4(o,1.);
 #include <encodings_fragment>
 }`}));water.position.set(-1.1,WY,9.5);scene.add(water);
-const MX=6+3.792,RM=new T.WebGLRenderTarget(8,8);RM.texture.encoding=T.sRGBEncoding;U.mir.value=RM.texture;const mclip=[new T.Plane(new T.Vector3(-1,0,0),MX-.004)],X1=new T.Matrix4().makeScale(-1,1,1),X0=new T.Matrix4().makeTranslation(2*MX,0,0).multiply(X1);
+let MX=6+3.792;const RM=new T.WebGLRenderTarget(8,8);RM.texture.encoding=T.sRGBEncoding;U.mir.value=RM.texture;const mclip=[new T.Plane(new T.Vector3(-1,0,0),MX-.004)],X1=new T.Matrix4().makeScale(-1,1,1),X0=new T.Matrix4();
 const clip=[new T.Plane(new T.Vector3(0,1,0),-WY)],none=[],S1=new T.Matrix4().makeScale(1,-1,1),S0=new T.Matrix4().makeTranslation(0,2*WY,0).multiply(S1);
 
 // ==== เส้นทางกล้อง ====
 let W,H,tall,stops=[];
 const layout=()=>{W=innerWidth;H=innerHeight;tall=W<=760;const pr=Math.min(devicePixelRatio,1.75);R.setPixelRatio(pr);R.setSize(W,H,false);R.getDrawingBufferSize(U.res.value);RT.setSize(U.res.value.x*.6|0,U.res.value.y*.6|0);RM.setSize(U.res.value.x*.85|0,U.res.value.y*.85|0);cam.aspect=W/H;
-const m=tall?.9:.5,at=(id,f)=>{const s=$(id);return s.offsetTop+(s.offsetHeight-H)*f},V=(t,p,l,n,side,r=0,o={})=>({t,w:o.w,v:{fov:tall?66:50,a:0,b:0,px:p[0],py:p[1],pz:p[2],lx:l[0],ly:l[1],lz:l[2],n,r,fx:tall?0:side*.17,fy:tall&&side?-.17:0,...o.v}}),I=(f,p,l,a,b,r=0,s='#walk')=>V(at(s,f/1.35),[6+p[0],p[1],11+p[2]],[6+l[0],l[1],11+l[2]],.05,0,r,{w:1,v:{a,b,fov:tall?78:62}});
+const m=tall?.9:.5,at=(id,f)=>{const s=$(id);return s.offsetTop+(s.offsetHeight-H)*f},V=(t,p,l,n,side,r=0,o={})=>({t,w:o.w,v:{fov:tall?66:50,a:0,b:0,px:p[0],py:p[1],pz:p[2],lx:l[0],ly:l[1],lz:l[2],n,r,fx:tall?0:side*.17,fy:tall&&side?-.17:0,...o.v}}),I=(f,p,l,a,b,r=0,s='#walk')=>V(at(s,f/1.47),[6+p[0],p[1],11+p[2]],[6+l[0],l[1],11+l[2]],.05,0,r,{w:1,v:{a,b,fov:tall?78:62}});
 stops=[V(0,[-.9,1.95,24.7],[-.7,tall?2.3:2.9,0],0,0),V(at('#water',.1),[-1.1,.95,19.5],[-.9,1.55,0],.08,0),V(at('#water',.95),[-1.1,.9,13.2],[-.4,1.9,-5],.2,0),
 V(at('#room',m),tall?[-.9,1.75,15.2]:[-.4,1.75,15.6],[6,1.95,13.2],.3,1),
 I(.015,[-1.3,1.85,4.8],[1.1,2.0,4.9],.15,0),I(.075,[-.1,2.2,4.92],[2.6,2.0,4.75],1,0),I(.135,[1.35,2.28,4.85],[4.2,1.85,4.2],1,0),
@@ -403,9 +438,12 @@ I(.362,[3.45,2.24,4.35],[5.3,1.88,2.9],1,0),I(.392,[3.4,2.28,4.65],[3.9,1.88,2.0
 I(.525,[3.05,2.28,3.9],[2.75,1.88,1.0],1,0),I(.585,[2.95,2.25,2.65],[1.6,1.75,1.0],1,0),I(.63,[3.2,2.35,2.3],[.6,1.62,1.0],1,0),I(.685,[3.1,2.34,2.28],[.75,1.55,.95],1,0),
 // ชั้นแขวนเสื้อผ้าและกระจกแต่งหน้า
 I(.72,[2.75,2.28,2.3],[2.3,1.8,.2],1,0),I(.748,[2.42,2.22,2.2],tall?[3.6,1.72,1.12]:[3.6,1.76,1.5],1,0),I(.778,[2.4,2.2,2.24],tall?[3.7,1.95,2.08]:[3.62,1.78,1.66],1,0),I(.808,[2.9,2.25,2.85],[4.1,1.86,1.2],1,.3),I(.828,[3.4,2.25,3.35],[4.6,1.86,1.6],1,.8),
-I(.85,[4.3,2.25,3.35],[4.6,1.8,1.3],1,1),I(.9,[4.32,2.28,2.6],tall?[5.45,1.45,1.25]:[4.95,1.5,.7],1,1),I(.97,[4.34,2.28,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),I(1,[4.34,2.3,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),// ถอยออกจากห้องน้ำ ผ่านโถง ออกทางประตูหน้า แล้วประตูปิดตาม
-I(1.06,[4.3,2.28,3.35],[4.75,1.75,1.4],1,1),I(1.115,[3.3,2.28,4.2],[5.0,1.75,2.9],1,1),I(1.165,[1.9,2.28,4.75],[4.7,1.8,4.3],1,1),
-I(1.215,[-.1,2.2,4.92],[2.7,1.95,4.75],1,.4),I(1.265,[-1.6,1.95,4.9],[1.3,1.95,4.85],1,0),I(1.35,tall?[-5.6,1.8,4.7]:[-5.2,1.75,5.0],tall?[0,2.05,3.6]:[0,2.05,3.6],0,0),
+I(.85,[4.3,2.25,3.35],[4.6,1.8,1.3],1,1),I(.885,[4.28,2.26,2.5],tall?[5.05,1.5,1.0]:[5.0,1.55,.95],1,1),I(.925,[4.2,2.2,2.25],tall?[5.2,1.2,1.15]:[5.05,1.42,1.2],1,1),
+// อ่างล้างหน้าและกระจกบานใหญ่ แล้วอ้อมผนังกั้นไปที่เครื่องทำน้ำอุ่น
+I(.97,[4.13,2.24,1.8],tall?[5.6,1.78,2.16]:[5.6,1.92,2.0],1,1),I(1.01,[4.12,2.24,1.78],tall?[5.6,1.78,2.16]:[5.6,1.92,2.0],1,1),I(1.065,[4.2,2.2,.62],tall?[5.6,1.75,.48]:[5.6,1.9,.34],1,1),I(1.105,[4.22,2.2,.6],tall?[5.6,1.75,.48]:[5.6,1.9,.34],1,1),I(1.145,[4.25,2.25,1.75],[5.1,1.7,.7],1,1),
+// ถอยออกจากห้องน้ำ ผ่านโถง ออกทางประตูหน้า แล้วประตูปิดตาม
+I(1.18,[4.3,2.28,3.35],[4.75,1.75,1.4],1,1),I(1.235,[3.3,2.28,4.2],[5.0,1.75,2.9],1,1),I(1.285,[1.9,2.28,4.75],[4.7,1.8,4.3],1,1),
+I(1.335,[-.1,2.2,4.92],[2.7,1.95,4.75],1,.4),I(1.385,[-1.6,1.95,4.9],[1.3,1.95,4.85],1,0),I(1.47,tall?[-5.6,1.8,4.7]:[-5.2,1.75,5.0],tall?[0,2.05,3.6]:[0,2.05,3.6],0,0),
 V(at('#plan',m),tall?[-25,30,42]:[-20,19,36],[0,0,8],.1,1),V(at('#book',m),[-.9,2.2,24.9],[-.7,2.0,0],1,1)]};
 const cur={},C=(a,b)=>[col(a),col(b)],fogs=C('#d5e6f5','#1c2347'),hs=C('#dcebff','#5f74c4');
 let ys=scrollY,wp=0;const goal=y=>{let i=0;while(i<stops.length-2&&y>stops[i+1].t)i++;const a=stops[i],b=stops[i+1],h=b.t-a.t||1;let f=Math.min(1,Math.max(0,(y-a.t)/h));const o={};
@@ -415,7 +453,7 @@ const cards=[...document.querySelectorAll('#walk .card')];
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{mx=my=0});
 const mix=(a,b,t)=>a+(b-a)*t,dir=new T.Vector3(),rt=new T.Vector3(),Y=new T.Vector3(0,1,0);
 const frame=(now,dt,snap)=>{
-const d=snap||still?1:1-Math.exp(-dt*5);ys=snap?scrollY:ys+(scrollY-ys)*d;Object.assign(cur,goal(ys));{const s=$('#walk'),q=(ys-s.offsetTop)/(s.offsetHeight-H)*1.35,c=q<.1?-1:q<.5?0:q<.795?1:q<1?2:-1;if(c!=wp){wp=c;cards.forEach((e,i)=>e.classList.toggle('on',i==c))}}doors[0].rotation.y=cur.a*1.72;doors[1].rotation.y=cur.b*1.6;cam.fov=cur.fov;const ins=cur.px>6.7&&cur.py<3.6;if(!still){const q=1-Math.exp(-dt*4);cx+=(mx-cx)*q;cy+=(my-cy)*q}
+const d=snap||still?1:1-Math.exp(-dt*5);ys=snap?scrollY:ys+(scrollY-ys)*d;Object.assign(cur,goal(ys));{const s=$('#walk'),q=(ys-s.offsetTop)/(s.offsetHeight-H)*1.47,c=q<.1?-1:q<.5?0:q<.795?1:q<1.13?2:-1;if(c!=wp){wp=c;cards.forEach((e,i)=>e.classList.toggle('on',i==c))}}doors[0].rotation.y=cur.a*1.72;doors[1].rotation.y=cur.b*1.6;cam.fov=cur.fov;const ins=cur.px>6.7&&cur.py<3.6;if(!still){const q=1-Math.exp(-dt*4);cx+=(mx-cx)*q;cy+=(my-cy)*q}
 const n=cur.n;dir.set(cur.lx-cur.px,cur.ly-cur.py,cur.lz-cur.pz);const fr=dir.length();rt.crossVectors(dir,Y).normalize();const sl=Math.min(1.1,fr*.05)*cx*(ins?.4:1);
 cam.position.set(cur.px+rt.x*sl,Math.max(.45,cur.py-cy*Math.min(.6,cur.py*.22)),cur.pz+rt.z*sl);cam.lookAt(cur.lx+rt.x*cx*fr*.12,cur.ly-cy*fr*.045,cur.lz+rt.z*cx*fr*.12);cam.setViewOffset(W,H,-cur.fx*W,-cur.fy*H,W,H);cam.updateMatrixWorld(true);
 U.n.value=n;U.t.value=still?4:now%2000;U.lampK.value=mix(.85,1.4,n);U.eye.value.copy(cam.position);glow.forEach(l=>l.intensity=mix(.5,2.6,n));
@@ -423,8 +461,8 @@ const r=roofs[1];r.position.y=cur.r*9;r.visible=cur.r<.72;
 scene.fog.color.copy(fogs[0]).lerp(fogs[1],n);hemi.color.copy(hs[0]).lerp(hs[1],n);hemi.intensity=mix(.95,.22,n);sun.intensity=mix(.6,.05,n);
 if(cur.py<8&&!ins){cam2.matrix.copy(S0).multiply(cam.matrixWorld).multiply(S1);cam2.matrixWorldNeedsUpdate=true;cam2.updateMatrixWorld(true);cam2.projectionMatrix.copy(cam.projectionMatrix);cam2.projectionMatrix.elements[9]*=-1;cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();water.visible=false;R.clippingPlanes=clip;R.setRenderTarget(RT);R.render(scene,cam2);R.setRenderTarget(null);R.clippingPlanes=none;water.visible=true}
 // กระจกแต่งหน้า: สะท้อนห้องจริงเฉพาะตอนที่กล้องมองเห็น
-U.mk.value=0;if(ins&&cur.px<MX-.05&&cur.pz<14.8&&dir.x>-.35*fr){const e=cam.position.x;cam2.matrix.copy(X0).multiply(cam.matrixWorld).multiply(X1);cam2.matrixWorldNeedsUpdate=true;cam2.updateMatrixWorld(true);cam2.projectionMatrix.copy(cam.projectionMatrix);cam2.projectionMatrix.elements[8]*=-1;cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();
-U.eye.value.x=2*MX-e;U.mk.value=-1;U.mir.value=tx.sky;R.clippingPlanes=mclip;R.setRenderTarget(RM);R.render(scene,cam2);R.setRenderTarget(null);R.clippingPlanes=none;U.eye.value.x=e;U.mk.value=1;U.mir.value=RM.texture}
+U.mk.value=0;const bath=cur.px>9.9&&cur.pz<13.72;MX=bath?11.5915:9.792;if(ins&&cur.px<MX-.05&&cur.pz<14.8&&dir.x>-.35*fr){const e=cam.position.x;X0.makeTranslation(2*MX,0,0).multiply(X1);mclip[0].constant=MX-.004;cam2.matrix.copy(X0).multiply(cam.matrixWorld).multiply(X1);cam2.matrixWorldNeedsUpdate=true;cam2.updateMatrixWorld(true);cam2.projectionMatrix.copy(cam.projectionMatrix);cam2.projectionMatrix.elements[8]*=-1;cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();
+U.eye.value.x=2*MX-e;U.mk.value=bath?-2:-1;U.mir.value=tx.sky;R.clippingPlanes=mclip;R.setRenderTarget(RM);R.render(scene,cam2);R.setRenderTarget(null);R.clippingPlanes=none;U.eye.value.x=e;U.mk.value=bath?2:1;U.mir.value=RM.texture}
 R.render(scene,cam)};
 layout();let last=performance.now(),ph=H;frame(last/1e3,.016,1);R.shadowMap.autoUpdate=false;
 addEventListener('resize',()=>{if(innerWidth===W&&Math.abs(innerHeight-ph)<120)return;ph=innerHeight;layout()});document.fonts&&document.fonts.ready.then(layout);
