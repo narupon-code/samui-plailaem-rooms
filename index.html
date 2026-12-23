@@ -281,9 +281,10 @@ stops=[V(0,[-.9,1.95,24.7],[-.7,tall?2.3:2.9,0],0,0),V(at('#water',.1),[-1.1,.95
 V(at('#room',m),tall?[-.9,1.75,15.2]:[-.4,1.75,15.6],[6,1.95,13.2],.3,1),
 I(.015,[-1.3,1.85,4.8],[1.1,2.0,4.9],.15,0),I(.075,[-.1,2.2,4.92],[2.6,2.0,4.75],1,0),I(.135,[1.35,2.28,4.85],[4.2,1.85,4.2],1,0),
 I(.2,[1.75,2.3,3.2],[4.9,1.62,4.5],1,0),I(.3,[1.85,2.3,3.15],[4.9,1.62,4.55],1,0),
-I(.39,[3.7,2.35,4.45],[1.9,1.55,2.9],1,0),I(.46,[3.75,2.35,4.5],[2.0,1.55,2.8],1,0),
-I(.53,[3.0,2.25,3.45],[2.75,1.9,1.4],1,0),I(.585,[2.95,2.25,2.65],[1.6,1.75,1.0],1,0),I(.64,[3.2,2.35,2.3],[.6,1.62,1.0],1,0),I(.73,[3.1,2.3,2.25],[.7,1.55,.9],1,0),
-I(.79,[2.95,2.25,3.2],[4.2,1.95,2.9],1,.3),I(.85,[4.3,2.25,3.35],[4.6,1.8,1.3],1,1),I(.9,[4.32,2.28,2.6],tall?[5.45,1.45,1.25]:[4.95,1.5,.7],1,1),I(.97,[4.34,2.28,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),I(1,[4.34,2.3,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),// ถอยออกจากห้องน้ำ ผ่านโถง ออกทางประตูหน้า แล้วประตูปิดตาม
+// หันซ้ายในแนวราบจากโถงไปทางห้องนอน
+I(.36,[2.25,2.29,3.45],[5.1,1.8,3.35],1,0),I(.42,[2.7,2.28,3.65],[4.7,1.85,1.75],1,0),I(.48,[2.95,2.26,3.6],[3.2,1.9,1.0],1,0),
+I(.53,[2.98,2.25,3.2],[2.3,1.88,.75],1,0),I(.585,[2.95,2.25,2.65],[1.6,1.75,1.0],1,0),I(.64,[3.2,2.35,2.3],[.6,1.62,1.0],1,0),I(.73,[3.1,2.3,2.25],[.7,1.55,.9],1,0),
+I(.765,[3.0,2.27,2.75],[2.5,1.85,.4],1,0),I(.805,[3.05,2.25,3.3],[4.6,1.88,1.6],1,.5),I(.85,[4.3,2.25,3.35],[4.6,1.8,1.3],1,1),I(.9,[4.32,2.28,2.6],tall?[5.45,1.45,1.25]:[4.95,1.5,.7],1,1),I(.97,[4.34,2.28,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),I(1,[4.34,2.3,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),// ถอยออกจากห้องน้ำ ผ่านโถง ออกทางประตูหน้า แล้วประตูปิดตาม
 I(1.06,[4.3,2.28,3.35],[4.75,1.75,1.4],1,1),I(1.115,[3.3,2.28,4.2],[5.0,1.75,2.9],1,1),I(1.165,[1.9,2.28,4.75],[4.7,1.8,4.3],1,1),
 I(1.215,[-.1,2.2,4.92],[2.7,1.95,4.75],1,.4),I(1.265,[-1.6,1.95,4.9],[1.3,1.95,4.85],1,0),I(1.35,tall?[-5.6,1.8,4.7]:[-5.2,1.75,5.0],tall?[0,2.05,3.6]:[0,2.05,3.6],0,0),
 V(at('#plan',m),tall?[-25,30,42]:[-20,19,36],[0,0,8],.1,1),V(at('#book',m),[-.9,2.2,24.9],[-.7,2.0,0],1,1)]};
@@ -295,7 +296,7 @@ const cards=[...document.querySelectorAll('#walk .card')];
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{mx=my=0});
 const mix=(a,b,t)=>a+(b-a)*t,dir=new T.Vector3(),rt=new T.Vector3(),Y=new T.Vector3(0,1,0);
 const frame=(now,dt,snap)=>{
-const d=snap||still?1:1-Math.exp(-dt*5);ys=snap?scrollY:ys+(scrollY-ys)*d;Object.assign(cur,goal(ys));{const s=$('#walk'),q=(ys-s.offsetTop)/(s.offsetHeight-H)*1.35,c=q<.1?-1:q<.5?0:q<.76?1:q<1?2:-1;if(c!=wp){wp=c;cards.forEach((e,i)=>e.classList.toggle('on',i==c))}}doors[0].rotation.y=cur.a*1.72;doors[1].rotation.y=cur.b*1.6;cam.fov=cur.fov;const ins=cur.px>6.7&&cur.py<3.6;if(!still){const q=1-Math.exp(-dt*4);cx+=(mx-cx)*q;cy+=(my-cy)*q}
+const d=snap||still?1:1-Math.exp(-dt*5);ys=snap?scrollY:ys+(scrollY-ys)*d;Object.assign(cur,goal(ys));{const s=$('#walk'),q=(ys-s.offsetTop)/(s.offsetHeight-H)*1.35,c=q<.1?-1:q<.46?0:q<.77?1:q<1?2:-1;if(c!=wp){wp=c;cards.forEach((e,i)=>e.classList.toggle('on',i==c))}}doors[0].rotation.y=cur.a*1.72;doors[1].rotation.y=cur.b*1.6;cam.fov=cur.fov;const ins=cur.px>6.7&&cur.py<3.6;if(!still){const q=1-Math.exp(-dt*4);cx+=(mx-cx)*q;cy+=(my-cy)*q}
 const n=cur.n;dir.set(cur.lx-cur.px,cur.ly-cur.py,cur.lz-cur.pz);const fr=dir.length();rt.crossVectors(dir,Y).normalize();const sl=Math.min(1.1,fr*.05)*cx*(ins?.4:1);
 cam.position.set(cur.px+rt.x*sl,Math.max(.45,cur.py-cy*Math.min(.6,cur.py*.22)),cur.pz+rt.z*sl);cam.lookAt(cur.lx+rt.x*cx*fr*.12,cur.ly-cy*fr*.045,cur.lz+rt.z*cx*fr*.12);cam.setViewOffset(W,H,-cur.fx*W,-cur.fy*H,W,H);cam.updateMatrixWorld(true);
 U.n.value=n;U.t.value=still?4:now%2000;U.lampK.value=mix(.85,1.4,n);U.eye.value.copy(cam.position);glow.forEach(l=>l.intensity=mix(.5,2.6,n));
