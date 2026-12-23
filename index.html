@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องพักสมุยปลายแหลม</title>
+<meta name="claude:search" content="Thai poolside guesthouse website for ห้องพักสมุยปลายแหลม with a live 3D resort: two white rows of four rooms with round windows facing a long turquoise lit pool. Scrolling glides the camera over the water, turns to a room, walks in through the door to the living room, bedroom and bathroom, lifts the roof to show the layout, rises for an aerial view and ends at night; moving the mouse shifts the view. Includes a stay price calculator and contact number. A scroll-driven WebGL three.js pool villa, hotel or resort landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10303f;--teal:#0b7480;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#a9d0f2;color:var(--ink);font:300 17px/1.65 Kanit,'Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2{font-family:Kanit,'Noto Sans Thai',sans-serif;font-weight:600;line-height:1.35;margin:0 0 10px;font-size:clamp(32px,4.2vw,50px);text-wrap:balance}
+h2{font-size:clamp(27px,3vw,38px)}
+p{margin:0 0 16px;max-width:32em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:600 16px Kanit,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#075a64}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#stage{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1}
+section{min-height:140vh;padding:90px var(--pad);display:flex;align-items:center}
+.txt{width:min(40%,430px)}
+.card>:last-child{margin-bottom:0}
+.card{padding:clamp(20px,2.6vw,34px);font-weight:400}
+.card{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.7);border-radius:18px;box-shadow:0 10px 34px rgba(16,48,63,.16)}
+@media(prefers-reduced-transparency:reduce){.card{background:#fff}}
+@media(max-width:760px){section{align-items:flex-end;padding-bottom:36px}.txt{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px var(--pad);background:rgba(255,255,255,.96)}
+header b{font:600 24px Kanit,sans-serif;white-space:nowrap}
+nav{display:flex;gap:clamp(12px,2.5vw,28px)}
+nav a{color:inherit;min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#load{position:fixed;z-index:3;left:50%;top:52%;transform:translateX(-50%);margin:0;padding:6px 18px;background:#fff;font-size:15px}
+@media(max-width:760px){header{gap:8px}header b{font-size:17px}nav{gap:10px}nav a{font-size:14px}}
+#top{min-height:100vh;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding-block:84px 30px}
+#top p{margin-inline:auto}
+#top .low{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 28px;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#top .sub{margin:0;max-width:none;font-weight:600;font-size:clamp(19px,3.5vw,42px);line-height:1.35}
+#top .sub{white-space:nowrap}
+#top .sub2{margin:0 0 6px;max-width:none;font-size:clamp(17px,1.9vw,22px);line-height:1.5}
+#top .sub2 span{display:inline-block;white-space:nowrap}
+#top .note{font-size:14px;margin:0}
+</style>
+<header><b>ห้องพักสมุยปลายแหลม</b><nav><a href="#walk">ห้องพัก</a><a href="#plan">ผังที่พัก</a><a href="#book">ราคา</a></nav></header>
+<canvas id="stage" aria-hidden="true"></canvas>
+<p id="load" role="status">กำลังโหลดฉาก</p>
+<main>
+<section id="top"><div><h1 class="sr">ห้องพักสมุยปลายแหลม</h1>
+</div>
+<div class="low card"><p class="sub">ให้ทุกวันเป็นเหมือนวันพักผ่อน</p><p class="sub2"><span>ห้องพักรายเดือน 8 ห้อง</span> <span>พร้อมสระว่ายน้ำ</span><br><span>ณ ปลายแหลม เกาะสมุย</span></p><p class="note" id="note">ราคาและเบอร์โทรในหน้านี้เป็นตัวอย่าง</p></div></section>
+
+<style>
+#water{display:block;height:260vh;padding:0}
+#water>div{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end;padding:0 var(--pad) 36px}
+#water .card{width:min(100%,400px);padding:20px 26px}
+</style>
+<section id="water"><div><div class="card"><h2>สระยาวตลอดแนวห้องพัก</h2><p>พื้นกระเบื้องโมเสกสีฟ้าอมเขียว มีไฟใต้น้ำเรียงสองข้างจนสุดสระ</p></div></div></section>
+
+<section id="room"><div class="txt card">
+<h2>เปิดประตูมาก็ถึงสระ</h2>
+<p>ทุกห้องมีหน้าต่างวงกลมกว้าง 1.20 เมตรมองออกไปที่สระ ทางเข้าเว้าเข้าไปจากแนวผนังจึงเป็นส่วนตัว ขึ้นบันไดไม้ก็ถึงหน้าห้อง</p>
+</div></section>
+
+<style>
+#walk{display:block;height:1450vh;padding:0}
+#walk>div{position:sticky;top:0;height:100vh}
+#walk .card{position:absolute;left:var(--pad);bottom:32px;width:min(calc(100% - 2*var(--pad)),340px);padding:18px 24px;opacity:0;transition:opacity .35s}
+#walk .on{opacity:1}
+#walk h2{font-size:26px;margin:0 0 4px}
+</style>
+<section id="walk"><div>
+<div class="card"><h2>ห้องโถง</h2><p>โซฟาหนังริมหน้าต่าง โต๊ะกินข้าว ครัวพร้อมตู้เย็นและไมโครเวฟ มีประตูออกหลังบ้าน</p></div>
+<div class="card"><h2>ห้องนอน</h2><p>เตียงใหญ่หัวไม้ ราวแขวนผ้า และหน้าต่างวงกลมมองออกไปที่สระ</p></div>
+<div class="card"><h2>ห้องน้ำ</h2><p>โซนอาบน้ำกั้นด้วยผนังกระเบื้อง อ่างล้างหน้าวางบนเคาน์เตอร์ดำ</p></div>
+</div></section>
+
+<section id="plan"><div class="txt card">
+<h2>สองแถว แถวละสี่ห้อง มีสระคั่นกลาง</h2>
+<p>อาคารสองหลังห่างกัน 12 เมตร มีทางเดินหินขนาบสระทั้งสองฝั่ง ปลายสระเป็นสวนที่เปิดไฟส่องต้นไม้ตอนค่ำ ต่อด้วยทางเดินไปที่จอดรถ</p>
+<p class="cap">จัดตามแบบและรูปในห้อง รายละเอียดบางส่วนอาจต่างจากของจริง</p>
+</div></section>
+
+<style>
+#book{display:block;padding-block:0}
+#book .mid{position:sticky;top:0;margin-bottom:-110px;min-height:100vh;display:flex;align-items:center;padding:68px 0 16px}
+.step{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.step button{width:48px;height:48px;border:1.5px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.55);color:var(--ink);font:600 24px/1 Kanit,sans-serif;cursor:pointer}
+.step button:hover{background:#dff3f4}
+.step output{font:600 22px Kanit,sans-serif;min-width:4em;text-align:center}
+.cap{font-size:14px}
+#sum{font:600 clamp(32px,4vw,46px)/1.4 Kanit,sans-serif;color:#064c55;margin:0}
+</style>
+<section id="book"><div class="mid"><div class="txt card">
+<h2>พักกี่คืนดี</h2>
+<p>ห้องละ 1,900 บาทต่อคืน (ราคาตัวอย่าง)</p>
+<div class="step"><button id="less" aria-label="ลดหนึ่งคืน">−</button><output id="n" aria-live="polite">2 คืน</output><button id="more" aria-label="เพิ่มหนึ่งคืน">+</button></div>
+<p id="sum" aria-live="polite">3,800 บาท</p>
+<p>เช็กอิน 14.00 น. เช็กเอาต์ 12.00 น.</p>
+<a class="btn" href="tel:025550142">โทรจอง 02-555-0142</a>
+</div></div></section>
+</main>
+
+<style>
+footer{position:relative;z-index:2;background:#10303f;color:#fff;padding:40px var(--pad) 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer b{font:600 30px/1.4 Kanit,sans-serif}footer p{margin:4px 0 0}
+footer :focus-visible{outline-color:#fff}
+</style>
+<footer><div><b>ห้องพักสมุยปลายแหลม</b><p>ห้องพักริมสระ</p></div><a class="btn" href="#top">กลับไปที่ขอบสระ</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let nights=2;const step=d=>{nights=Math.min(30,Math.max(1,nights+d));$('#n').textContent=nights+' คืน';$('#sum').textContent=(nights*1900).toLocaleString('en-US')+' บาท'};
+$('#less').onclick=()=>step(-1);$('#more').onclick=()=>step(1);
+const T=THREE;
+// แกน: x ข้าม สระ (+ = ตะวันตกเฉียงเหนือ), y สูง, z ตามแนวสระ (+ = ตะวันออกเฉียงเหนือ) หน่วยเป็นเมตร
+const start=tx=>{
+const R=new T.WebGLRenderer({canvas:$('#stage'),antialias:true});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.08,600),cam2=new T.PerspectiveCamera();cam2.matrixAutoUpdate=false;
+const col=h=>new T.Color(h).convertSRGBToLinear(),aniso=R.capabilities.getMaxAnisotropy();
+for(const k of['day','lamp','room']){tx[k].flipY=false;tx[k].generateMipmaps=false;tx[k].minFilter=T.LinearFilter}
+tx.sky.wrapS=T.MirroredRepeatWrapping;
+const NOISE=`float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return .5*ns(p)+.27*ns(p*2.1+7.)+.15*ns(p*4.3+3.)+.08*ns(p*8.7);}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+`;
+const U={n:{value:0},t:{value:0},lampK:{value:1},refl:{value:null},res:{value:new T.Vector2()},eye:{value:new T.Vector3()},sky:{value:tx.sky},day:{value:tx.day},lamp:{value:tx.lamp},room:{value:tx.room}};
+
+// ==== อาคาร: แสงคำนวณไว้ล่วงหน้า 3 ชุด (ฟ้า, ไฟทางเข้า, ไฟในห้อง) ====
+const K={0:0,1:1,2:2,3:3,4:4,5:5,6:7,7:11,8:11,9:11,12:6,13:2,17:0,18:10,19:12,20:7,21:7,22:13,23:13,24:14,25:15,26:16,27:17,28:11,29:18,32:19,33:20},A=2048;
+const FM={};for(const f of SC.f)FM[f[0]+'_'+f[1]+'_'+f[2]+'_'+f[3]]=f;
+const build=(gid,ok=()=>1)=>{const p=[],n=[],u=[],c=[],k=[],ix=[],L=SC.L[gid],RD=gid?{}:SC.RD,SK=gid?{}:SC.SK;
+const kd=(m,i)=>m==0&&gid==0&&i==1?9:K[m]===undefined?8:K[m];
+const V=(P,N,uv,m,i,t=1)=>{p.push(...P);n.push(...N);u.push(...uv);m==18?c.push((i*.618)%1,(i*.377)%1,Math.abs(N[2])):c.push(...SC.alb[m].map(v=>v*t));k.push(kd(m,i));return p.length/3-1};
+const UV=(i,ax,s,a,q)=>{const[,,,,w,h,x,y]=FM[gid+'_'+i+'_'+ax+'_'+s]||FM[gid+'_'+i+'_1_1'];return[(x+.5+(w-1)*Math.min(1,Math.max(0,a)))/A,(y+.5+(h-1)*Math.min(1,Math.max(0,q)))/SC.H]};
+// ฉายจุดบนผิวโค้งกลับไปหาแสงของกล่องที่ครอบมัน
+const proj=(i,B,P,N)=>{const[,x0,x1,y0,y1,z0,z1]=B,a=N.map(Math.abs),ax=a[1]>.6?1:a[0]>a[2]?0:2,X=(P[0]-x0)/(x1-x0),Y=(P[1]-y0)/(y1-y0),Z=(P[2]-z0)/(z1-z0);return ax==0?UV(i,0,N[0]<0?-1:1,Z,Y):ax==1?UV(i,1,N[1]<0?-1:1,X,Z):UV(i,2,N[2]<0?-1:1,X,Y)};
+const grid=(a,b,f)=>{const o=[];for(let j=0;j<=b;j++)for(let i=0;i<=a;i++)o.push(f(i,j));for(let j=0;j<b;j++)for(let i=0;i<a;i++){const q=j*(a+1)+i;ix.push(o[q],o[q+1],o[q+a+2],o[q],o[q+a+2],o[q+a+1])}};
+const lathe=(i,B,prof,rib=0,seg=48)=>{const[m,x0,x1,y0,y1,z0,z1]=B,cx=(x0+x1)/2,cz=(z0+z1)/2,rx=(x1-x0)/2,rz=(z1-z0)/2,S=seg*(rib?3:1);
+for(let j=0;j<prof.length-1;j++)for(let a=0;a<S;a++){const tm=(a+.5)/S*6.28319,ny=(prof[j][2]+prof[j+1][2])/2,up=ny>.45,ax=up?1:Math.abs(Math.cos(tm))>Math.abs(Math.sin(tm))?0:2,sg=up?1:ax==0?Math.sign(Math.cos(tm)):Math.sign(Math.sin(tm));
+const id=[[0,0],[1,0],[1,1],[0,1]].map(([u1,v1])=>{const t=(a+u1)/S*6.28319,[r,y,n1,sh=1]=prof[j+v1],w=rib&&ny==0?1-.035*(.5+.5*Math.cos(t*36)):1,q=Math.sqrt(1-n1*n1),P=[cx+Math.cos(t)*rx*r*w,y0+(y1-y0)*y,cz+Math.sin(t)*rz*r*w],X=(P[0]-x0)/(x1-x0),Z=(P[2]-z0)/(z1-z0),Y=Math.max(.3,Math.min(.9,y)),c=v=>.5+(v-.5)*.86;
+return V(P,[Math.cos(t)*q,n1,Math.sin(t)*q],ax==1?UV(i,1,1,c(X),c(Z)):ax==0?UV(i,0,sg,c(Z),Y):UV(i,2,sg,c(X),Y),m,i,sh*(rib&&ny==0?.72+.28*(w-.965)/.035:1))});ix.push(id[0],id[1],id[2],id[0],id[2],id[3])}};
+L.forEach((B,i)=>{if(!ok(i))return;const[m,x0,x1,y0,y1,z0,z1]=B,sk=SK[i];
+if(sk=='cloth'){const tx=x1-x0<z1-z0,W=tx?z1-z0:x1-x0,nf=Math.round(W/.085);grid(Math.max(40,nf*8),6,(a,j)=>{const s=a/Math.max(40,nf*8),q=j/6,ph=s*nf*6.283,am=(.35+.65*(1-q*.35))*(tx?x1-x0:z1-z0)*.5,o=Math.sin(ph+Math.sin(s*9)*.6)*am,g=Math.cos(ph),N=tx?[Math.sqrt(1-.5*g*g),0,-.7*g]:[-.7*g,0,Math.sqrt(1-.5*g*g)],P=tx?[(x0+x1)/2+o,y0+(y1-y0)*q,z0+W*s]:[x0+W*s,y0+(y1-y0)*q,(z0+z1)/2+o];return V(P,N,UV(i,tx?0:2,1,s,q),m,i,.86+.14*Math.sin(ph))});return}
+if(sk=='bowl')return lathe(i,B,[[.62,0,0],[.6,.35,0],[.72,.62,0],[.97,.88,0],[1,.99,0]]);
+if(sk=='lid')return lathe(i,B,[[.95,.1,0],[1,.5,0],[.99,.9,0],[.99,.9,1],[.94,1,1],[.01,1,1]]);
+if(sk=='rib')return lathe(i,B,[[.96,0,0],[1,.05,0],[1,.97,0],[.99,1,1],[.93,1,1],[.9,.9,.8,.95],[.84,.35,.8,.8],[.6,.22,1,.8],[.01,.2,1,.78]],1);
+if(sk=='arch'){const o=[];for(let a=0;a<=24;a++){const s=a/24;o.push([z0+(z1-z0)*s,y0],[z0+(z1-z0)*s,y1-(y1-y0)*.2*Math.pow(2*s-1,2)])}const b0=p.length/3;o.forEach(q=>V([x0,q[1],q[0]],[-1,0,0],UV(i,0,-1,.5,.5),m,i));for(let a=0;a<24;a++){const b=b0+a*2;ix.push(b,b+2,b+3,b,b+3,b+1)}return}
+const rd=RD[i],D=[[x0,x1],[y0,y1],[z0,z1]];
+for(const ax of[0,1,2])for(const s of[-1,1]){if(!FM[gid+'_'+i+'_'+ax+'_'+s])continue;const[ua,va]=ax==0?[2,1]:ax==1?[0,2]:[0,1],lu=D[ua][1]-D[ua][0],lv=D[va][1]-D[va][0],fx=D[ax][s<0?0:1];
+if(!rd){const e=.0003,N=[0,0,0];N[ax]=s;const b=p.length/3;for(const[a,q]of[[0,0],[1,0],[1,1],[0,1]]){const P=[0,0,0];P[ax]=fx;P[ua]=D[ua][a]+(a?e:-e);P[va]=D[va][q]+(q?e:-e);V(P,N,UV(i,ax,s,a,q),m,i)}ix.push(b,b+1,b+2,b,b+2,b+3);continue}
+const R=Math.min(rd[0],...D.map(q=>(q[1]-q[0])/2-1e-4)),tk=l=>{const o=[0,.12,.3,.6,1].map(v=>v*R),M=rd[1]?7:1,z=[];for(let a=1;a<=M;a++)z.push(R+(l-2*R)*a/(M+1));return[...o,...z,...o.map(v=>l-v).reverse()]},us=tk(lu),vs=tk(lv);
+grid(us.length-1,vs.length-1,(a,j)=>{const P=[0,0,0];P[ax]=fx;P[ua]=D[ua][0]+us[a];P[va]=D[va][0]+vs[j];const C=P.map((v,h)=>Math.min(D[h][1]-R,Math.max(D[h][0]+R,v))),d=P.map((v,h)=>v-C[h]),l=Math.hypot(...d)||1,N=d.map(v=>v/l),Q=C.map((v,h)=>v+N[h]*R);
+if(rd[1]){const g=Math.sin(Math.PI*Math.min(1,Math.max(0,(Q[0]-x0)/(x1-x0))))*Math.sin(Math.PI*Math.min(1,Math.max(0,(Q[2]-z0)/(z1-z0))));Q[1]+=rd[1]*g*(Q[1]>(y0+y1)/2?1:0)-(rd[1]>.04?.03:0)}
+return V(Q,N,UV(i,ax,s,us[a]/lu,vs[j]/lv),m,i)})}});
+const g=new T.BufferGeometry(),F=(a,z)=>new T.Float32BufferAttribute(a,z);g.setAttribute('position',F(p,3));g.setAttribute('normal',F(n,3));g.setAttribute('uv',F(u,2));g.setAttribute('tint',F(c,3));g.setAttribute('kind',F(k,1));g.setIndex(ix);return g};
+const mk=o=>new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,clipping:true,extensions:{derivatives:true},...o,
+vertexShader:`#include <clipping_planes_pars_vertex>
+attribute vec3 tint;attribute float kind;varying vec2 l;varying vec3 a,w,o,nn;varying float k;void main(){l=uv;a=tint;k=kind;o=position;nn=normal;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;vec4 mvPosition=viewMatrix*q;gl_Position=projectionMatrix*mvPosition;
+#include <clipping_planes_vertex>
+}`,
+fragmentShader:NOISE+`#include <clipping_planes_pars_fragment>
+uniform sampler2D day,lamp,room,sky;uniform float n,lampK;uniform vec3 eye;varying vec2 l;varying vec3 a,w,o,nn;varying float k;
+void main(){
+#include <clipping_planes_fragment>
+if(k>8.5&&k<9.5&&length(o.yz-vec2(2.15,1.31))<.6)discard;
+vec3 ad=vec3(0.);if(k>9.5&&k<10.5){vec3 V=normalize(eye-w),N=nn*sign(dot(nn,V)),R=reflect(-V,N);float fr=.08+.92*pow(clamp(1.-dot(V,N),0.,1.),5.);vec3 s=lin(texture2D(sky,vec2(atan(R.x,-R.z)/1.04+.5,clamp(R.y/.64,.02,.98))).rgb);s=mix(vec3(.10,.16,.10),s,smoothstep(-.02,.12,R.y));
+float u=a.z>.5?w.x:w.z,cur=step(.35,a.x)*(.72+.28*sin(u*46.+sin(u*9.)*2.));vec3 inr=mix(vec3(.035,.04,.045),vec3(.50,.48,.44)*(.55+.45*sin(u*46.)*.5+.2),step(.35,a.x)*.8);
+vec3 dy=mix(inr,s,clamp(fr+.22,0.,1.));float on=step(.38,a.y);vec3 nt=mix(vec3(.012,.016,.03)+s*vec3(.03,.04,.08),vec3(1.05,.66,.33)*(.35+.65*cur),on);gl_FragColor=vec4(1.-exp(-mix(dy,nt,n)*1.5),1.);
+#include <encodings_fragment>
+return;}
+vec3 c=a;vec2 p=abs(nn.y)>.5?o.xz:abs(nn.x)>.5?o.zy:o.xy;float D=distance(eye,w),near=smoothstep(26.,5.,D);
+float bt=0.;if(k<.5&&o.x<6.7&&w.z>-4.){if(o.y>.6&&o.z<2.71&&o.z>-.01&&((abs(o.x-3.9)<.004&&nn.x>.5)||(abs(o.x-5.6)<.004&&nn.x<-.5)||(abs(o.z)<.004&&nn.z>.5&&o.x>3.9)||(abs(o.z-2.7)<.004&&nn.z<-.5&&o.x>3.9&&o.x<5.6)))bt=1.;
+if(o.y>.7&&((abs(o.x-5.6)<.004&&nn.x<-.5&&o.z>3.83)||(abs(o.z+.1)<.004&&nn.z<-.5&&o.x>5.02&&o.x<5.6)))bt=2.;}
+if(bt>.5||(k>13.5&&k<14.5)){vec2 z=bt>1.5?vec2(.1):vec2(.4,.3),q=p/z+(bt>1.5?0.:.5),f=abs(fract(q)-.5)*z,fw=fwidth(p)*.7+1e-4;vec2 id=floor(q);vec2 g=smoothstep(z*.5-vec2(bt>1.5?.0016:.0014)-fw,z*.5-vec2(.0008)+fw*.2,f);float gl=max(g.x,g.y)*clamp(.0035/max(fw.x,fw.y),.25,1.);
+if(bt>1.5){c=vec3(.84,.84,.83)*(.98+.03*hs(id));c=mix(c,vec3(.26,.26,.27),gl);}
+else{float ve=abs(ns(p*42.+hs(id)*20.)-ns(p*37.+5.));c=vec3(.585,.60,.61)*(.93+.12*fb(p*16.+hs(id)*9.)+.03*hs(id));c*=1.-.07*smoothstep(.05,.0,ve);c=mix(c,vec3(.82),gl);}ad+=vec3(.05)*pow(clamp(1.-abs(dot(normalize(eye-w),nn)),0.,1.),3.);}
+else if(k>10.5){float fr=pow(clamp(1.-abs(dot(normalize(eye-w),nn)),0.,1.),4.);
+if(k<11.5)c*=.93+.07*fb(p*7.)+.07*ns(p*260.)*smoothstep(4.,1.,D);
+else if(k<12.5){c*=.52+.24*fb(p*5.)+.1*ns(p*190.)*smoothstep(3.,.8,D);ad+=vec3(.10,.085,.07)*fr+c*.12*max(nn.y,0.);}
+else if(k<13.5){vec2 q=o.zx/vec2(.15,.6);float b=floor(q.x),l=floor(q.y+hs(vec2(b,2.))*0.);float t=hs(vec2(b+l*13.,l*3.+o.y));float gr=ns(vec2(o.x*2.6+t*30.,o.z*95.))*.6+ns(vec2(o.x*9.+t*9.,o.z*220.))*.4;c*=.84+.13*t+.2*gr;vec2 f=abs(fract(o.xz/.6+.5)-.5)*.6;float fw=fwidth(o.x)+fwidth(o.z)+1e-4,g=smoothstep(.0022+fw,.0008,min(f.x,f.y))*clamp(.004/fw,.2,1.);c=mix(c,c*1.35+.06,g*.7);float pl=smoothstep(.0018+fw,.0006,min(fract(q.x),1.-fract(q.x))*.15)*clamp(.003/fw,.1,1.);c*=1.-.22*pl;ad+=vec3(.16,.155,.145)*fr*(1.-n*.5);}
+else if(k<15.5){vec2 z=vec2(.4,.28),q=o.xz/z,f=abs(fract(q)-.5)*z;float ve=abs(ns(p*38.)-ns(p*33.+4.));c*=.7+1.1*smoothstep(.12,.0,ve);float g=max(smoothstep(z.x*.5-.004,z.x*.5-.001,f.x),smoothstep(z.y*.5-.004,z.y*.5-.001,f.y));c=mix(c,vec3(.42),g);ad+=vec3(.05)*fr;}
+else if(k<16.5){vec2 f=abs(fract(o.xz/.4)-.5);c*=.94+.1*fb(o.xz*14.);c=mix(c,c*1.18,smoothstep(.49,.496,max(f.x,f.y)));ad+=vec3(.05)*fr;}
+else if(k<17.5){c=c*.4+vec3(.03)*step(.88,hs(floor(p*330.)))*smoothstep(4.,1.,D);ad+=vec3(.10,.105,.11)*(.06+fr*2.6)*mix(1.,.4,n);}
+else if(k>18.5&&k<19.5){vec3 V=normalize(w-eye),R=vec3(-V.x,V.yz),t=vec3((3.9-o.x)/min(R.x,-1e-3),((R.y>0.?3.7:.6)-o.y)/R.y,((R.z>0.?2.7:0.)-o.z)/R.z);float m=min(t.x,min(t.y,t.z));vec3 h=o+R*m;vec2 q=m==t.x?h.zy:m==t.z?h.xy:h.xz;vec2 f=abs(fract(q/vec2(.4,.3)+.5)-.5)*vec2(.4,.3);c=vec3(.52,.525,.52);c=mix(c,vec3(.75),smoothstep(.003,.001,min(f.x,f.y)));if(m==t.y)c=vec3(.66);if(m==t.z&&R.z>0.&&h.x<4.79&&h.x>3.99&&h.y<2.7)c=vec3(.40,.38,.34);gl_FragColor=vec4(1.-exp(-c*1.25),1.);
+#include <encodings_fragment>
+return;}
+else if(k>19.5){c*=.45;ad+=vec3(.012,.013,.015)*(1.+5.*fr);};}
+else if(k<.5||k>8.5)c*=.985+.02*fb(p*2.)*near+.015*near*ns(p*70.);
+else if(k<1.5){vec2 q=w.xz/vec2(.6,1.2);q.x+=0.;float r=floor(q.x);q.y+=mod(r,2.)*.5;vec2 id=floor(q),f=fract(q)*vec2(.6,1.2);float e=min(min(f.x,.6-f.x),min(f.y,1.2-f.y));c*=.93+.13*hs(id);c*=.94+.12*fb(w.xz*vec2(9.,2.6)+id*3.);c=mix(c*mix(1.,.74,near),c,smoothstep(.002,.006,e));}
+else if(k<2.5||(k>6.5&&k<7.5)){vec2 q=k<2.5&&k>1.5?w.zx:p.yx;float b=floor(q.y/.11);float f=fract(q.y/.11);float gr=ns(vec2(q.x*2.2+b*7.,q.y*70.))*.6+ns(vec2(q.x*7.+b*3.,q.y*160.))*.4;c*=.8+.36*gr;if(k<2.5&&nn.y>.5&&o.y<.65){float fw=fwidth(q.y/.11);c*=(1.-.5*(1.-smoothstep(.025,.03+fw,min(f,1.-f)))*clamp(.05/fw,0.,1.))*(.9+.2*hs(vec2(b,3.)));}}
+else if(k<3.5)c*=.95+.1*fb(w.xz*6.);
+else if(k<5.5){float z=k<4.5?.6:.2;vec2 f=abs(fract(o.xz/z)-.5)*z;c*=.96+.07*fb(o.xz*4.);if(nn.y>.5)c*=mix(1.,.8,near*smoothstep(z*.5-.006,z*.5-.002,max(f.x,f.y)));}
+else if(k<6.5)c*=.86+.22*abs(sin(w.z*12.5));
+if(k>.5&&k<1.5)c*=vec3(1.12,.99,.88);vec3 d=texture2D(day,l).rgb,m=texture2D(lamp,l).rgb,h=texture2D(room,l).rgb;d=d*d*2.2;m=m*m*2.5;h=h*h*2.5;
+vec3 e=d*mix(vec3(2.25,2.06,1.9),vec3(.13,.17,.36),n)+m*lampK+h*mix(vec3(2.4,2.68,3.2),vec3(2.7,2.75,2.6),n);
+if(abs(o.y-3.7)<.004&&nn.y>.5)e=vec3(1.15);c*=e;c+=ad;float al=1.;
+#ifdef SHEER
+al=.62+.3*(1.-abs(dot(normalize(eye-w),nn)));c+=vec3(.42,.44,.46)*(1.-n)*a;
+#endif
+c=1.-exp(-c*1.32);gl_FragColor=vec4(c,al);
+#include <encodings_fragment>
+}`});
+const lit=mk({}),sheer=mk({transparent:true,depthWrite:false,defines:{SHEER:1}});
+const isD=i=>SC.D2.includes(i)||SC.D3.includes(i),isS=i=>SC.L[0][i][0]==29,g2=build(0,i=>SC.D2.includes(i)),g3=build(0,i=>SC.D3.includes(i)),gS=build(0,isS);
+const gU=build(0,i=>!isD(i)&&!isS(i)),gR=build(1),gE=build(2),gG=build(3),roofs={};
+const ground=new T.Mesh(gG,lit);scene.add(ground);const tower=new T.Mesh(build(4),lit);tower.castShadow=true;scene.add(tower);
+const M=(c,o={})=>new T.MeshStandardMaterial({color:col(c),roughness:.9,...o});
+// กระจกหน้าต่าง
+const gl=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:'varying vec3 w,nn;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;nn=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*q;}',
+fragmentShader:NOISE+`varying vec3 w,nn;uniform vec3 eye;uniform sampler2D sky;uniform float n;void main(){vec3 V=normalize(eye-w),N=nn*sign(dot(nn,V));vec3 r=reflect(-V,N);float F=.07+.93*pow(clamp(1.-dot(V,N),0.,1.),4.);
+float az=atan(r.x,-r.z);vec3 s=lin(texture2D(sky,vec2(az/1.04+.5,clamp(r.y/.64,.02,.98))).rgb);if(r.y<.42)s=mix(vec3(.62,.6,.57),s,smoothstep(.30,.42,r.y));s=mix(s,vec3(.03,.04,.1),n);
+gl_FragColor=vec4(s,clamp(F+.1,0.,.9));
+#include <encodings_fragment>
+}`});
+const rimM=M('#fbfaf7',{envMapIntensity:0}),ring=new T.TorusGeometry(.625,.035,14,72).rotateY(Math.PI/2),rev=new T.CylinderGeometry(.6,.6,.12,72,1,true).rotateZ(Math.PI/2),pane=new T.CircleGeometry(.6,64).rotateY(-Math.PI/2),revM=M('#f4f2ee',{side:T.DoubleSide}),alu=M('#f4f2ee');
+let walkU,doors;const green=new T.MeshBasicMaterial({color:col('#8fcdb4'),transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false}),pw=new T.PlaneGeometry(1.12,.9).rotateY(Math.PI/2),pg=new T.PlaneGeometry(.85,1.92),dk=new T.CircleGeometry(.055,28).rotateX(Math.PI/2),dl=new T.MeshBasicMaterial({color:0xffffff}),dr0=new T.RingGeometry(.055,.075,32).rotateX(Math.PI/2),dm=new T.MeshBasicMaterial({color:0xdfe0e0});const curt=new T.PlaneGeometry(2.0,1.94).rotateY(0);
+const add=(p,g,m,x,y,z,sh)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;p.add(o);return o};
+for(const s of[1,-1]){const G=new T.Group();G.position.x=6*s;G.scale.x=s;scene.add(G);
+ for(let i=0;i<4;i++){const u=new T.Group();u.position.z=i*5.5;G.add(u);const dr=[[g2,1,5.3],[g3,4.04,2.7]].map(([g,x,z])=>{const h=new T.Group();h.position.set(x,0,z);const o=new T.Mesh(g,lit);o.position.set(-x,0,-z);h.add(o);u.add(h);return h});if(s==1&&i==2){walkU=u;doors=dr}const sh=new T.Mesh(gS,sheer);sh.renderOrder=3;u.add(sh);const b=new T.Mesh(gU,lit);b.castShadow=true;u.add(b);
+  add(u,ring,rimM,-.005,2.15,1.31);add(u,rev,revM,.05,2.15,1.31);add(u,pane,gl,.045,2.15,1.31).renderOrder=2;
+  add(u,new T.BoxGeometry(.03,1.19,.04),alu,.03,2.15,1.31);add(u,new T.BoxGeometry(.03,.034,1.19),alu,.03,2.25,1.31);
+  add(u,pw,gl,1.05,2.25,3.59).renderOrder=2;add(u,pg,green,2.02,1.69,2.75).renderOrder=2;for(const[x,z]of[[2.3,4.1],[4.5,3.9],[2.2,1.45],[4.6,1.5]]){add(u,dk,dl,x,3.692,z);add(u,dr0,dm,x,3.691,z)}add(u,ring,rimM,.105,2.15,1.31)}
+ G.add(new T.Mesh(gE,lit));const r=new T.Mesh(gR,lit);r.castShadow=true;G.add(r);roofs[s]=r}
+
+// ==== แสงสำหรับสวน ====
+scene.fog=new T.Fog(col('#d5e6f5'),60,230);
+const hemi=new T.HemisphereLight(col('#dcebff'),col('#a8ab8c'),.8),sun=new T.DirectionalLight(col('#fff0dc'),.55);sun.position.set(14,34,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-40,right:40,top:50,bottom:-40,far:130});scene.add(hemi,sun);
+const cv=(w,h,f,rx,ry)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;if(rx)t.repeat.set(rx,ry);t.anisotropy=aniso;return t};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const grassT=cv(256,256,(g,w,h)=>{g.fillStyle='#5f8a3c';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){g.fillStyle=`hsla(${84+rnd()*26},${34+rnd()*22}%,${20+rnd()*26}%,.5)`;g.fillRect(rnd()*w,rnd()*h,1.3,2+rnd()*4)}},60,60);
+const grass=M('#ffffff',{map:grassT}),path=M('#b9b2a9'),trunk=M('#6a4c36'),dark=M('#3a3533'),grey=M('#dedcda'),win=M('#46555c',{roughness:.3});
+const mesh=(g,m,x,y,z,p=scene)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o},B=(m,w,h,d,x,y,z,p)=>mesh(new T.BoxGeometry(w,h,d),m,x,y+h/2,z,p);
+for(const[w,d,x,z]of[[170,300,98.3,0],[170,300,-98.3,0],[26.6,150,0,-79.5],[26.6,150,0,100]]){const o=mesh(new T.PlaneGeometry(w,d).rotateX(-Math.PI/2),grass,x,-.02,z);o.castShadow=false;const u=o.geometry.attributes.uv,q=o.geometry.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,(q.getX(i)+x)/240,(q.getZ(i)+z)/240)}
+// สวนปลายสระ
+const far=new T.Group();scene.add(far);
+B(path,3.6,.02,60,-3.2,-.015,-34.5,far);
+{ // หลังคาตึกสามชั้น
+const rf=(pts,z0,z1)=>{const s=new T.Shape(pts.map(q=>new T.Vector2(...q))),g=new T.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false}),o=new T.Mesh(g,M('#4a403c'));o.position.z=z0;o.castShadow=o.receiveShadow=true;scene.add(o)};
+rf([[.75,9.78],[7.6,9.95],[7.6,10.15],[.75,10.75],[.6,10.72],[.6,9.76]],-25.1,-5.05);rf([[6.6,9.8],[13.6,9.8],[13.75,9.82],[13.75,10.2],[7.6,11.35],[6.6,11.1]],-25.1,-5.05);
+const e=M('#6a5d57');for(const[x,y,w]of[[4.1,10.45,7.1]]){const o=B(e,w,.07,.1,x,y,-5.03);o.rotation.z=-.085}}
+const hillM=M('#47684a');[[-30,-150,60,26],[45,-175,80,30],[-110,-120,60,20],[120,-110,60,18]].forEach(([x,z,r,h])=>{const g=new T.SphereGeometry(1,72,36),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=1+.05*Math.sin(p.getX(i)*17+p.getZ(i)*11)+.03*Math.sin(p.getX(i)*41-p.getZ(i)*37);p.setXYZ(i,p.getX(i)*r*k,p.getY(i)*h*k,p.getZ(i)*r*.8*k)}g.computeVertexNormals();mesh(g,hillM,x,-2,z).castShadow=false});
+const leafT=cv(128,128,(g)=>{for(let i=0;i<26;i++){const a=rnd()*6.28,r=8+rnd()*44;g.save();g.translate(64+Math.cos(a)*r,64+Math.sin(a)*r);g.rotate(a+rnd());g.fillStyle=`hsl(${96+rnd()*22},${36+rnd()*16}%,${50+rnd()*34}%)`;g.beginPath();g.ellipse(0,0,13,5,0,0,7);g.fill();g.restore()}});
+const L1=[],L2=[];
+const crown=(o,x,y,z,rx,ry,n,s)=>{for(let i=0;i<n;i++){const a=rnd()*6.283,u=rnd()*2-1,q=Math.sqrt(1-u*u),r=.55+rnd()*.5;o.push([x+Math.cos(a)*q*rx*r,y+u*ry*r,z+Math.sin(a)*q*rx*r,(.75+rnd()*.6)*s,(u+1)/2*.6+(r-.55)*.8,Math.cos(a)*q,u,Math.sin(a)*q])}};
+const tree=(o,p,x,z,h,r)=>{mesh(new T.CylinderGeometry(.07,.17,h*.6,8),trunk,x,h*.3,z,p);for(let k=0;k<5;k++){const a=rnd()*6.28,f=k/4;crown(o,x+Math.cos(a)*r*.4*(1-f),h*(.45+.42*f),z+Math.sin(a)*r*.4*(1-f),r*(1-.5*f),h*.17,130-k*14,.5+r*.16)}};
+for(const[x,z,h,r]of[[-.1,-6.6,4.6,1.15],[-7.2,-8.8,6.4,2],[-10.4,-9.8,7,2.2],[-6.8,-16,8.8,2.6],[-6.4,-25,9.2,2.6],[2.4,-31,9.6,2.7],[-7,-35,9.6,2.7],[-3.2,-46,10,3],[.6,-44,9.6,2.8],[-6.4,-46,9.6,2.8],[-11,-20,9,2.6]])tree(L2,far,x,z,h,r);
+for(let i=0;i<34;i++){const x=-12+i*.72;if(x>-5.4&&x<-1)continue;x>1.4?crown(L2,x,.3,-5.05-(i%2)*.25,.42,.34,30,.3):crown(L2,x,.55,-5.7-(i%2)*.7,.62,.62,40,.42)}
+for(let i=0;i<16;i++)crown(L1,13.9+rnd()*2.4,.4+rnd()*2.6,12.6+rnd()*4.4,.7,.7,46,.42);for(let i=0;i<4;i++)crown(L1,6+3.58,2.72-i*.06,11.64+rnd()*.05,.12,.09,14,.1);
+const glow=[[-.2,-5.6],[-7.4,-7]].map(([x,z])=>{const l=new T.PointLight(0xffb552,1,10,1.5);l.position.set(x,.7,z);scene.add(l);return l});
+for(const s of[-1,1]){for(let i=0;i<6;i++)tree(L1,scene,s*(16.2+rnd()*3),-1+i*5.2+rnd(),4.6+rnd()*2.6,1.7+rnd()*.7);for(let i=0;i<7;i++)tree(L1,scene,s*(24+rnd()*20),34-rnd()*70,6+rnd()*4,2.4+rnd())}
+const lg=new T.PlaneGeometry(1,1),lm=new T.MeshStandardMaterial({map:leafT,alphaTest:.45,roughness:.9,side:T.DoubleSide}),ob=new T.Object3D(),cc=new T.Color(),vv=new T.Vector3();
+for(const[l,p]of[[L1,scene],[L2,far]]){const im=new T.InstancedMesh(lg,lm,l.length);l.forEach((q,i)=>{ob.position.set(q[0],q[1],q[2]);vv.set(q[0]+q[5]+rnd()-.5,q[1]+q[6]+.5+rnd()-.5,q[2]+q[7]+rnd()-.5);ob.lookAt(vv);ob.rotateZ(rnd()*6);ob.scale.setScalar(q[3]);ob.updateMatrix();im.setMatrixAt(i,ob.matrix);cc.setHSL(.27+rnd()*.05,.42,.22+q[4]*.26+rnd()*.05).convertSRGBToLinear();im.setColorAt(i,cc)});im.castShadow=im.receiveShadow=true;p.add(im)}
+
+// ==== ท้องฟ้าจากภาพ ====
+const sky=new T.Mesh(new T.SphereGeometry(400,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:U,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:NOISE+`varying vec3 d;uniform sampler2D sky;uniform float n;void main(){vec3 v=normalize(d);float el=asin(clamp(v.y,-1.,1.)),az=atan(v.x,-v.z);vec3 top=vec3(.10,.33,.82);vec3 c=lin(texture2D(sky,vec2(az/1.04+.5,clamp(el/.64,.005,.995))).rgb);c=mix(c,top,smoothstep(.5,.85,el));
+float w=dot(c,vec3(.33));vec3 g=mix(vec3(.105,.10,.27),vec3(.012,.022,.085),smoothstep(0.,.6,el))*(.75+.55*w);vec2 q=vec2(az*cos(el),el)*95.,id=floor(q);float hq=hs(id);vec2 so=.25+.5*vec2(hs(id+3.1),hs(id+8.7));float sd=length(fract(q)-so);g+=step(.975,hq)*smoothstep(.075,.0,sd)*(.35+.65*hs(id+5.))*smoothstep(.05,.3,el);g+=(hs(gl_FragCoord.xy)-.5)*.0025;gl_FragColor=vec4(mix(c,g,n),1.);
+#include <encodings_fragment>
+}`}));sky.renderOrder=-1;scene.add(sky);
+
+// ==== น้ำ ====
+const WY=-.25,RT=new T.WebGLRenderTarget(8,8);RT.texture.encoding=T.sRGBEncoding;U.refl.value=RT.texture;
+const water=new T.Mesh(new T.PlaneGeometry(5.8,25).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:U,vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+fragmentShader:NOISE+`varying vec3 w;uniform float n,t,lampK;uniform sampler2D refl;uniform vec2 res;uniform vec3 eye;
+float hh(vec2 p){return ns(p*vec2(1.1,2.5)+vec2(t*.3,t*.45))*.6+ns(p*vec2(2.7,5.6)-vec2(t*.45,-t*.6))*.3+ns(p*vec2(6.5,12.)+t*.8)*.1;}
+float seg(vec3 a,vec3 b,vec3 q){vec3 ab=b-a;float h=clamp(dot(q-a,ab)/dot(ab,ab),0.,1.);return length(q-a-ab*h);}
+void main(){vec2 p=w.xz;float e=.035,h=hh(p);vec2 g=vec2(hh(p+vec2(e,0.))-h,hh(p+vec2(0.,e))-h)/e;vec3 V=eye-w;float D=length(V);V/=D;float calm=clamp(7./D,.3,1.);
+vec3 N=normalize(vec3(-g.x*.075,1.,-g.y*.075));vec2 uv=gl_FragCoord.xy/res;uv.y=1.-uv.y;uv+=vec2(g.x*.012,g.y*.03)*calm;vec3 r=lin(texture2D(refl,clamp(uv,.002,.998)).rgb);
+vec3 d=refract(-V,normalize(vec3(-g.x*.11*calm,1.,-g.y*.11*calm)),.752);float dep=1.15,tf=dep/max(-d.y,.05),tx=(d.x>0.?2.9-(p.x+1.1):-2.9-(p.x+1.1))/(abs(d.x)<1e-4?1e-4:d.x),tz=(d.z>0.?12.5-(p.y-9.5):-12.5-(p.y-9.5))/(abs(d.z)<1e-4?1e-4:d.z);
+float T=min(tf,min(tx,tz));vec3 q=vec3(p.x,0.,p.y)+d*T;vec2 f=T==tf?q.xz:T==tx?q.zy:q.xy;
+vec2 c=f*16.;vec2 id=floor(c),gq=abs(fract(c)-.5);float near=smoothstep(11.,2.5,D),line=smoothstep(.38,.47,max(gq.x,gq.y))*near;vec3 b=mix(vec3(.015,.33,.40),vec3(.05,.55,.58),mix(.5,hs(id),near));b=mix(b,vec3(.25,.66,.68),line*.5);if(T!=tf)b*=.82;
+float ca=1.-abs(ns(f*2.8+vec2(t*.35,0.))+ns(f*2.8-vec2(0.,t*.4)+9.)-1.);b*=1.+.75*pow(max(ca,0.),8.);
+vec3 day=vec3(.86,.93,.95),nt=vec3(.05,.09,.16);vec3 o=b*mix(day,nt,n)*exp(-T*vec3(.32,.05,.04));
+vec3 A=vec3(p.x,0.,p.y),L=vec3(0.);for(int s=0;s<2;s++){float X=s==0?-3.97:1.77;for(int j=0;j<3;j++){float zc=clamp(floor((q.z+1.75)/2.5+float(j)-.5),0.,9.)*2.5-1.75;vec3 P=vec3(X,-.3,zc);float m=seg(A,q,P),ff=length(q-P);L+=vec3(1.,.70,.32)*(exp(-m*m*220.)*3.2+exp(-m*9.)*.55)+b*vec3(1.2,1.05,.75)/(1.+ff*ff*5.)*.55;}}
+o+=L*lampK*.42;float F=.03+.97*pow(clamp(1.-dot(N,V),0.,1.),4.2);o=mix(o,r,clamp(F,0.,.92));o=1.-exp(-o*1.25);gl_FragColor=vec4(o,1.);
+#include <encodings_fragment>
+}`}));water.position.set(-1.1,WY,9.5);scene.add(water);
+const clip=[new T.Plane(new T.Vector3(0,1,0),-WY)],none=[],S1=new T.Matrix4().makeScale(1,-1,1),S0=new T.Matrix4().makeTranslation(0,2*WY,0).multiply(S1);
+
+// ==== เส้นทางกล้อง ====
+let W,H,tall,stops=[];
+const layout=()=>{W=innerWidth;H=innerHeight;tall=W<=760;const pr=Math.min(devicePixelRatio,1.75);R.setPixelRatio(pr);R.setSize(W,H,false);R.getDrawingBufferSize(U.res.value);RT.setSize(U.res.value.x*.6|0,U.res.value.y*.6|0);cam.aspect=W/H;
+const m=tall?.9:.5,at=(id,f)=>{const s=$(id);return s.offsetTop+(s.offsetHeight-H)*f},V=(t,p,l,n,side,r=0,o={})=>({t,w:o.w,v:{fov:tall?66:50,a:0,b:0,px:p[0],py:p[1],pz:p[2],lx:l[0],ly:l[1],lz:l[2],n,r,fx:tall?0:side*.17,fy:tall&&side?-.17:0,...o.v}}),I=(f,p,l,a,b,r=0,s='#walk')=>V(at(s,f/1.35),[6+p[0],p[1],11+p[2]],[6+l[0],l[1],11+l[2]],.05,0,r,{w:1,v:{a,b,fov:tall?78:62}});
+stops=[V(0,[-.9,1.95,24.7],[-.7,tall?2.3:2.9,0],0,0),V(at('#water',.1),[-1.1,.95,19.5],[-.9,1.55,0],.08,0),V(at('#water',.95),[-1.1,.9,13.2],[-.4,1.9,-5],.2,0),
+V(at('#room',m),tall?[-.9,1.75,15.2]:[-.4,1.75,15.6],[6,1.95,13.2],.3,1),
+I(.015,[-1.3,1.85,4.8],[1.1,2.0,4.9],.15,0),I(.075,[-.1,2.2,4.92],[2.6,2.0,4.75],1,0),I(.135,[1.35,2.28,4.85],[4.2,1.85,4.2],1,0),
+I(.2,[1.75,2.3,3.2],[4.9,1.62,4.5],1,0),I(.3,[1.85,2.3,3.15],[4.9,1.62,4.55],1,0),
+I(.39,[3.7,2.35,4.45],[1.9,1.55,2.9],1,0),I(.46,[3.75,2.35,4.5],[2.0,1.55,2.8],1,0),
+I(.53,[3.0,2.25,3.45],[2.75,1.9,1.4],1,0),I(.585,[2.95,2.25,2.65],[1.6,1.75,1.0],1,0),I(.64,[3.2,2.35,2.3],[.6,1.62,1.0],1,0),I(.73,[3.1,2.3,2.25],[.7,1.55,.9],1,0),
+I(.79,[2.95,2.25,3.2],[4.2,1.95,2.9],1,.3),I(.85,[4.3,2.25,3.35],[4.6,1.8,1.3],1,1),I(.9,[4.32,2.28,2.6],tall?[5.45,1.45,1.25]:[4.95,1.5,.7],1,1),I(.97,[4.34,2.28,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),I(1,[4.34,2.3,2.56],tall?[5.45,1.45,1.35]:[5.0,1.47,.75],1,1),// ถอยออกจากห้องน้ำ ผ่านโถง ออกทางประตูหน้า แล้วประตูปิดตาม
+I(1.06,[4.3,2.28,3.35],[4.75,1.75,1.4],1,1),I(1.115,[3.3,2.28,4.2],[5.0,1.75,2.9],1,1),I(1.165,[1.9,2.28,4.75],[4.7,1.8,4.3],1,1),
+I(1.215,[-.1,2.2,4.92],[2.7,1.95,4.75],1,.4),I(1.265,[-1.6,1.95,4.9],[1.3,1.95,4.85],1,0),I(1.35,tall?[-5.6,1.8,4.7]:[-5.2,1.75,5.0],tall?[0,2.05,3.6]:[0,2.05,3.6],0,0),
+V(at('#plan',m),tall?[-25,30,42]:[-20,19,36],[0,0,8],.1,1),V(at('#book',m),[-.9,2.2,24.9],[-.7,2.0,0],1,1)]};
+const cur={},C=(a,b)=>[col(a),col(b)],fogs=C('#d5e6f5','#1c2347'),hs=C('#dcebff','#5f74c4');
+let ys=scrollY,wp=0;const goal=y=>{let i=0;while(i<stops.length-2&&y>stops[i+1].t)i++;const a=stops[i],b=stops[i+1],h=b.t-a.t||1;let f=Math.min(1,Math.max(0,(y-a.t)/h));const o={};
+if(a.w&&b.w){const p=stops[i-1],q=stops[i+2],f2=f*f,f3=f2*f,tg=(l,m,r,k)=>{const d0=(m.v[k]-l.v[k])/(m.t-l.t||1),d1=(r.v[k]-m.v[k])/(r.t-m.t||1);return d0*d1<=0?0:2*d0*d1/(d0+d1)};for(const k in a.v){const m0=tg(p,a,b,k)*h,m1=tg(a,b,q,k)*h;o[k]=(2*f3-3*f2+1)*a.v[k]+(f3-2*f2+f)*m0+(3*f2-2*f3)*b.v[k]+(f3-f2)*m1}}
+else{f=f*f*(3-2*f);for(const k in a.v)o[k]=a.v[k]+(b.v[k]-a.v[k])*f}return o};
+const cards=[...document.querySelectorAll('#walk .card')];
+let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{mx=my=0});
+const mix=(a,b,t)=>a+(b-a)*t,dir=new T.Vector3(),rt=new T.Vector3(),Y=new T.Vector3(0,1,0);
+const frame=(now,dt,snap)=>{
+const d=snap||still?1:1-Math.exp(-dt*5);ys=snap?scrollY:ys+(scrollY-ys)*d;Object.assign(cur,goal(ys));{const s=$('#walk'),q=(ys-s.offsetTop)/(s.offsetHeight-H)*1.35,c=q<.1?-1:q<.5?0:q<.76?1:q<1?2:-1;if(c!=wp){wp=c;cards.forEach((e,i)=>e.classList.toggle('on',i==c))}}doors[0].rotation.y=cur.a*1.72;doors[1].rotation.y=cur.b*1.6;cam.fov=cur.fov;const ins=cur.px>6.7&&cur.py<3.6;if(!still){const q=1-Math.exp(-dt*4);cx+=(mx-cx)*q;cy+=(my-cy)*q}
+const n=cur.n;dir.set(cur.lx-cur.px,cur.ly-cur.py,cur.lz-cur.pz);const fr=dir.length();rt.crossVectors(dir,Y).normalize();const sl=Math.min(1.1,fr*.05)*cx*(ins?.4:1);
+cam.position.set(cur.px+rt.x*sl,Math.max(.45,cur.py-cy*Math.min(.6,cur.py*.22)),cur.pz+rt.z*sl);cam.lookAt(cur.lx+rt.x*cx*fr*.12,cur.ly-cy*fr*.045,cur.lz+rt.z*cx*fr*.12);cam.setViewOffset(W,H,-cur.fx*W,-cur.fy*H,W,H);cam.updateMatrixWorld(true);
+U.n.value=n;U.t.value=still?4:now%2000;U.lampK.value=mix(.85,1.4,n);U.eye.value.copy(cam.position);glow.forEach(l=>l.intensity=mix(.5,2.6,n));
+const r=roofs[1];r.position.y=cur.r*9;r.visible=cur.r<.72;
+scene.fog.color.copy(fogs[0]).lerp(fogs[1],n);hemi.color.copy(hs[0]).lerp(hs[1],n);hemi.intensity=mix(.95,.22,n);sun.intensity=mix(.6,.05,n);
+if(cur.py<8&&!ins){cam2.matrix.copy(S0).multiply(cam.matrixWorld).multiply(S1);cam2.matrixWorldNeedsUpdate=true;cam2.updateMatrixWorld(true);cam2.projectionMatrix.copy(cam.projectionMatrix);cam2.projectionMatrix.elements[9]*=-1;cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();water.visible=false;R.clippingPlanes=clip;R.setRenderTarget(RT);R.render(scene,cam2);R.setRenderTarget(null);R.clippingPlanes=none;water.visible=true}
+R.render(scene,cam)};
+layout();let last=performance.now(),ph=H;frame(last/1e3,.016,1);R.shadowMap.autoUpdate=false;
+addEventListener('resize',()=>{if(innerWidth===W&&Math.abs(innerHeight-ph)<120)return;ph=innerHeight;layout()});document.fonts&&document.fonts.ready.then(layout);
+window.__f=()=>frame(4,.016,1);const loop=t=>{const dt=Math.min(.05,(t-last)/1e3);last=t;if(!window.__stop)frame(t/1e3,dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+$('#load').remove();window.__ready=1};
+const fail=e=>{console.error(e);$('#load')&&$('#load').remove();$('#stage').hidden=true;$('#note').textContent+=' · แสดงภาพ 3D ไม่ได้ ลองโหลดหน้านี้ใหม่ หรือเปิดด้วย Chrome, Edge หรือ Safari รุ่นล่าสุด'};
+try{const F={day:'day.jpg',lamp:'lamp.jpg',room:'room.jpg',sky:'sky.jpg'},N=Object.keys(F),ld=new THREE.TextureLoader(),tx={};let done=0;
+Promise.all(N.map(k=>new Promise((ok,no)=>ld.load(F[k],t=>{tx[k]=t;done++;$('#load').textContent=`กำลังโหลดฉาก ${done}/${N.length}`;ok()},0,no)))).then(()=>start(tx)).catch(fail)}catch(e){fail(e)}
+}
+</script></body></html>
