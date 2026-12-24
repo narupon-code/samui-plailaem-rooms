@@ -60,17 +60,17 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 <div class="low"><p class="sub">ให้ทุกวัน<br>เหมือนวันพักผ่อน</p><p class="sub2"><span>ห้องพักรายเดือน 8 ห้อง</span> <span>พร้อมสระว่ายน้ำ</span><br><span>ณ ปลายแหลม เกาะสมุย</span></p><p class="note" id="note"></p></div></section>
 
 <style>
-#water{display:block;height:260vh;padding:0}
-#water>div{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end;padding:0 var(--pad) 36px}
+#water,#room{display:block;height:260vh;padding:0}#room{height:200vh}
+#water>div,#room>div{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end;padding:0 var(--pad) 36px}
 #water .card{width:min(100%,400px);padding:20px 26px}
 #water h2{margin-bottom:0}#water .lead{font-size:21px;font-weight:600;line-height:1.5;margin:0 0 6px}
 </style>
 <section id="water"><div><div class="card"><h2 lang="en">Poolside Living</h2><p class="lead">ชีวิตสบาย ๆ ริมสระ</p><p>สระว่ายน้ำทอดยาวตลอดแนวห้องพัก ให้คุณผ่อนคลายได้ทุกวัน ทั้งกลางวันและยามค่ำคืน</p></div></div></section>
 
-<section id="room"><div class="txt card">
+<section id="room"><div><div class="txt card">
 <h2>ก้าวออกมาก็ถึงสระ</h2>
 <p>ตื่นมาพบวิวสระผ่านหน้าต่างทรงกลมในห้องนอน ทางเข้าแยกเป็นสัดส่วนทุกห้อง ให้คุณพักผ่อนได้อย่างเป็นส่วนตัว</p>
-</div></section>
+</div></div></section>
 
 <style>
 #walk{display:block;height:1570vh;padding:0}
@@ -431,9 +431,9 @@ const clip=[new T.Plane(new T.Vector3(0,1,0),-WY)],none=[],S1=new T.Matrix4().ma
 // ==== เส้นทางกล้อง ====
 let W,H,tall,stops=[];
 const layout=()=>{W=innerWidth;H=innerHeight;tall=W<=760;const pr=Math.min(devicePixelRatio,1.75);R.setPixelRatio(pr);R.setSize(W,H,false);R.getDrawingBufferSize(U.res.value);RT.setSize(U.res.value.x*.6|0,U.res.value.y*.6|0);RM.setSize(U.res.value.x*.85|0,U.res.value.y*.85|0);cam.aspect=W/H;
-const m=tall?.9:.5,at=(id,f)=>{const s=$(id);return s.offsetTop+(s.offsetHeight-H)*f},V=(t,p,l,n,side,r=0,o={})=>({t,w:o.w,v:{fov:tall?66:50,a:0,b:0,px:p[0],py:p[1],pz:p[2],lx:l[0],ly:l[1],lz:l[2],n,r,fx:tall?0:side*.17,fy:tall&&side?-.17:0,...o.v}}),I=(f,p,l,a,b,r=0,s='#walk')=>V(at(s,f/1.47),[6+p[0],p[1],11+p[2]],[6+l[0],l[1],11+l[2]],.05,0,r,{w:1,v:{a,b,fov:tall?78:62}});
+const at=(id,f)=>{const s=$(id);return s.offsetTop+(s.offsetHeight-H)*f},V=(t,p,l,n,side,r=0,o={})=>({t,w:o.w,v:{fov:tall?66:50,a:0,b:0,px:p[0],py:p[1],pz:p[2],lx:l[0],ly:l[1],lz:l[2],n,r,fx:tall?0:side*.17,fy:tall&&side?-.17:0,...o.v}}),I=(f,p,l,a,b,r=0,s='#walk')=>V(at(s,f/1.47),[6+p[0],p[1],11+p[2]],[6+l[0],l[1],11+l[2]],.05,0,r,{w:1,v:{a,b,fov:tall?78:62}});
 stops=[V(0,[-.9,1.95,24.7],[-.7,tall?2.3:2.9,0],0,0),V(at('#water',.1),[-1.1,.95,19.5],[-.9,1.55,0],.08,0),V(at('#water',.95),[-1.1,.9,13.2],[-.4,1.9,-5],.2,0),
-V(at('#room',m),tall?[-.9,1.75,15.2]:[-.4,1.75,15.6],[6,1.95,13.2],.3,1),
+V(at('#room',.5),tall?[-.9,1.75,15.2]:[-.4,1.75,15.6],[6,1.95,13.2],.3,1),
 I(.015,[-1.3,1.85,4.8],[1.1,2.0,4.9],.15,0),I(.05,[-1.22,1.87,4.81],[1.2,2.0,4.89],.18,0),I(.088,[-.1,2.2,4.92],[2.6,2.0,4.75],1,0),I(.135,[1.35,2.28,4.85],[4.2,1.85,4.2],1,0),
 I(.185,[1.65,2.3,3.15],tall?[2.75,2.0,5.6]:[3.75,1.95,5.1],1,0),I(.235,[1.95,2.3,3.35],[4.9,1.6,4.4],1,0),I(.305,[3.45,2.2,4.12],[5.45,1.72,4.55],1,0),I(.335,[3.5,2.2,4.12],[5.45,1.72,4.55],1,0),
 // หันซ้ายในแนวราบจากครัวมาที่โซฟา แล้วเข้าห้องนอน
@@ -454,7 +454,7 @@ if(a.w&&b.w){const p=stops[i-1],q=stops[i+2],f2=f*f,f3=f2*f,tg=(l,m,r,k)=>{const
 else{f=f*f*(3-2*f);for(const k in a.v)o[k]=a.v[k]+(b.v[k]-a.v[k])*f}return o};
 // การ์ดริมสระและการ์ดห้องพัก จางเข้าและจางออกทั้งใบตามการเลื่อน (หน่วยเป็นความสูงจอ)
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},wS=$('#water'),wC=$('#water .card'),rS=$('#room'),rC=$('#room .card'),show=(e,v)=>{v=v.toFixed(3);if(e.__o!==v)e.style.opacity=e.__o=v};
-const fades=()=>{const a=(scrollY-wS.offsetTop)/H,b=(scrollY-rS.offsetTop-(rS.offsetHeight-H)*(tall?.9:.5))/H;show(wC,Math.min(ease((a+.45)/.35),ease((1.56-a)/.34)));show(rC,Math.min(ease((b+.42)/.3),ease((.32-b)/.24)))};
+const fades=()=>{const a=(scrollY-wS.offsetTop)/H,b=(scrollY-rS.offsetTop)/H;show(wC,Math.min(ease((a+.45)/.35),ease((1.56-a)/.34)));show(rC,Math.min(ease((b+.4)/.35),ease((.96-b)/.34)))};
 const cards=[...document.querySelectorAll('#walk .card')],big=$('#walk .big');let hv=-1;
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{mx=my=0});
 const mix=(a,b,t)=>a+(b-a)*t,dir=new T.Vector3(),rt=new T.Vector3(),Y=new T.Vector3(0,1,0);
